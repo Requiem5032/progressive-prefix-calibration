@@ -1,0 +1,13 @@
+Location: MEX/SAN LUIS POTOSI  window=2020-03-30 to 2021-02-08  scale=admin1  (fnn Model 3, 14 params)
+  45 weeks, 6571 cases, prior=5.2
+
+=== 2020-03-30 — prefixes [22, 30, 38, 45] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      22     0.0222     1.2275
+      30     0.0362     4.0849
+      38     0.0322     0.1359
+      45     0.1221     0.1221
+
+Done. results/fits/fnn/plain/MEX_SAN_LUIS_POTOSI_2020-03-30/

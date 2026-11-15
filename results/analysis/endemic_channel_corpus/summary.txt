@@ -1,0 +1,10 @@
+[admin0] locations evaluated: 42, location-years evaluated: 213 (calendar-year corpus: 175)
+  epidemics found: 212 (onset censored 20, end censored 12); median duration 9 weeks
+  location-years with an epidemic: 75% (corpus 83%)
+  main epidemic (the one holding the year's peak) began in an earlier year: 33% = 43 of 132 known (corpus 34% = 41 of 122 known)
+  week 1 inside any epidemic begun earlier, short ones included: 36% = 58 of 163 known (corpus 39% = 55 of 141 known)
+[admin1] locations evaluated: 186, location-years evaluated: 1008 (calendar-year corpus: 848)
+  epidemics found: 1377 (onset censored 174, end censored 158); median duration 8 weeks
+  location-years with an epidemic: 80% (corpus 86%)
+  main epidemic (the one holding the year's peak) began in an earlier year: 34% = 228 of 672 known (corpus 36% = 222 of 610 known)
+  week 1 inside any epidemic begun earlier, short ones included: 48% = 379 of 793 known (corpus 49% = 353 of 721 known)

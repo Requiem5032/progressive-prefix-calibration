@@ -1,0 +1,13 @@
+Location: LAO/NATIONAL  window=2018-12-17 to 2019-12-30  scale=admin0  (gru Model 3, 14 params)
+  55 weeks, 39231 cases, prior=108.4
+
+=== 2018-12-17 — prefixes [28, 37, 46, 55] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      28     0.0508     2.8492
+      37     0.0429     0.8750
+      46     0.0343     0.2337
+      55     0.0482     0.0482
+
+Done. results/fits/gru/plain/LAO_NATIONAL_2018-12-17/

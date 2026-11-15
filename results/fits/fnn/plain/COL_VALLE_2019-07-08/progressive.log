@@ -1,0 +1,13 @@
+Location: COL/VALLE  window=2019-07-08 to 2020-09-28  scale=admin1  (fnn Model 3, 14 params)
+  65 weeks, 31862 cases, prior=148.3
+
+=== 2019-07-08 — prefixes [32, 43, 54, 65] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      32     0.0132     8.5184
+      43     0.0433     0.0588
+      54     0.0138     0.0410
+      65     0.0197     0.0197
+
+Done. results/fits/fnn/plain/COL_VALLE_2019-07-08/

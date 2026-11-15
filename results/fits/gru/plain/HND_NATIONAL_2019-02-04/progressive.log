@@ -1,0 +1,13 @@
+Location: HND/NATIONAL  window=2019-02-04 to 2020-04-06  scale=admin0  (gru Model 3, 14 params)
+  62 weeks, 141540 cases, prior=441.6
+
+=== 2019-02-04 — prefixes [31, 41, 52, 62] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      31     0.0517     1.0018
+      41     0.0456     0.1034
+      52     0.0396     0.0855
+      62     0.9368     0.9368
+
+Done. results/fits/gru/plain/HND_NATIONAL_2019-02-04/

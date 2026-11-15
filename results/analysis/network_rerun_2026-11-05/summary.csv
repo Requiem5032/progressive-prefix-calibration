@@ -1,0 +1,9 @@
+method,model,n_windows,n_prefixes,wall_hours,cpu_hours,cpu_over_wall,median_full_mse_old,median_full_mse_new,median_abs_rel_change_pct,max_abs_rel_change_pct,n_new_better,n_identical,n_same_best_epoch
+cnn,plain,20,80,1.41,1.41,1.0,0.1627,0.1629,1.19,9039.6,43,0,3
+cnn,climate,20,80,4.42,4.42,1.0,0.1664,0.1619,1.0,75.2,33,0,3
+gru,plain,20,80,6.31,6.3,1.0,0.2212,0.2078,0.6,20.2,44,0,8
+gru,climate,20,80,8.93,8.93,1.0,0.1661,0.1644,0.65,60.2,46,0,11
+transformer,plain,20,80,1.81,1.81,1.0,0.1528,0.1552,1.68,77.5,39,0,25
+transformer,climate,20,80,3.82,3.82,1.0,0.1727,0.1781,1.81,86.4,44,0,20
+fnn,plain,20,80,2.51,2.51,1.0,0.167,0.1667,0.63,31.1,45,0,6
+fnn,climate,20,80,4.87,4.87,1.0,0.1834,0.1803,0.86,44.6,36,0,2

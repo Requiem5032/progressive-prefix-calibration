@@ -1,0 +1,13 @@
+Location: BRA/SAO PAULO  window=2018-11-26 to 2019-08-26  scale=admin1  (cnn Model 3 + climate, 17 params)
+  40 weeks, 431802 cases, prior=4129.9, T=22.9C, R=2.2mm
+
+=== 2018-11-26 — prefixes [20, 27, 33, 40] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      20     0.0468     1.1566
+      27     0.0469     1.8939
+      33     0.0946     0.1992
+      40     0.0646     0.0646
+
+Done. results/fits/cnn/climate/BRA_SAO_PAULO_2018-11-26/

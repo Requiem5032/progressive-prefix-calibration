@@ -1,0 +1,13 @@
+Location: NIC/MANAGUA  window=2019-02-04 to 2020-06-01  scale=admin1  (fnn Model 3, 14 params)
+  70 weeks, 57837 cases, prior=156.8
+
+=== 2019-02-04 — prefixes [35, 47, 58, 70] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      35     0.0339     0.0784
+      47     0.0292     0.1246
+      58     0.0328     0.0573
+      70     0.0432     0.0432
+
+Done. results/fits/fnn/plain/NIC_MANAGUA_2019-02-04/

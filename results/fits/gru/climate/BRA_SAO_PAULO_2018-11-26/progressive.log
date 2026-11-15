@@ -1,0 +1,13 @@
+Location: BRA/SAO PAULO  window=2018-11-26 to 2019-08-26  scale=admin1  (gru Model 3 + climate, 17 params)
+  40 weeks, 431802 cases, prior=4129.9, T=22.9C, R=2.2mm
+
+=== 2018-11-26 — prefixes [20, 27, 33, 40] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      20     0.0430     1.5496
+      27     0.0450     1.9866
+      33     0.0707     0.1018
+      40     1.8660     1.8660
+
+Done. results/fits/gru/climate/BRA_SAO_PAULO_2018-11-26/

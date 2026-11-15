@@ -1,0 +1,13 @@
+Location: BRA/SAO PAULO  window=2023-08-28 to 2024-10-21  scale=admin1  (gru Model 3, 14 params)
+  61 weeks, 2153704 cases, prior=3989.0
+
+=== 2023-08-28 — prefixes [30, 41, 51, 61] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      30     0.0334     4.0967
+      41     0.0561     2.6662
+      51     0.0290     0.3587
+      61     0.0958     0.0958
+
+Done. results/fits/gru/plain/BRA_SAO_PAULO_2023-08-28/

@@ -1,0 +1,24 @@
+  20/102
+  40/102
+  60/102
+  80/102
+  100/102
+plain: 102/102 solved, median 0.0006 s/solve, median nfe 523 -> ../results/analysis/python_vs_matlab/solver_matlab_plain.mat
+  20/102
+  40/102
+  60/102
+  80/102
+  100/102
+climate: 102/102 solved, median 0.0013 s/solve, median nfe 1072 -> ../results/analysis/python_vs_matlab/solver_matlab_climate.mat
+  plain: 20/102
+  plain: 40/102
+  plain: 60/102
+  plain: 80/102
+  plain: 100/102
+{'model': 'plain', 'n_vectors': 102, 'cpu_model': '11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz', 'median_secs_matlab': 0.000628, 'median_secs_python_f32': 0.07038, 'speedup_matlab': 111.981351, 'median_nfe_matlab': 523.0, 'median_nfe_python_f32': 374.0, 'median_secs_per_rhs_matlab': 1e-06, 'median_secs_per_rhs_python_f32': 0.000187, 'median_maxrel_matlab_vs_python_f64': 0.000885, 'max_maxrel_matlab_vs_python_f64': 0.024274, 'median_maxrel_python_f32_vs_f64': 0.001306, 'best_fit_mse_matlab': 0.009971, 'best_fit_mse_python_f32': 0.009976, 'best_fit_mse_python_f64': 0.009976, 'matlab_failed': 0}
+  climate: 20/102
+  climate: 40/102
+  climate: 60/102
+  climate: 80/102
+  climate: 100/102
+{'model': 'climate', 'n_vectors': 102, 'cpu_model': '11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz', 'median_secs_matlab': 0.001332, 'median_secs_python_f32': 0.239507, 'speedup_matlab': 179.742737, 'median_nfe_matlab': 1072.0, 'median_nfe_python_f32': 755.0, 'median_secs_per_rhs_matlab': 1e-06, 'median_secs_per_rhs_python_f32': 0.000319, 'median_maxrel_matlab_vs_python_f64': 0.001519, 'max_maxrel_matlab_vs_python_f64': 0.018544, 'median_maxrel_python_f32_vs_f64': 0.002487, 'best_fit_mse_matlab': 0.013503, 'best_fit_mse_python_f32': 0.013438, 'best_fit_mse_python_f64': 0.013482, 'matlab_failed': 0}

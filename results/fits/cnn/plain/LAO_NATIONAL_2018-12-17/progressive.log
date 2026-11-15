@@ -1,0 +1,13 @@
+Location: LAO/NATIONAL  window=2018-12-17 to 2019-12-30  scale=admin0  (cnn Model 3, 14 params)
+  55 weeks, 39231 cases, prior=108.4
+
+=== 2018-12-17 — prefixes [28, 37, 46, 55] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      28     0.0501     3.1295
+      37     0.0405     0.2139
+      46     0.0334     0.1641
+      55     0.0481     0.0481
+
+Done. results/fits/cnn/plain/LAO_NATIONAL_2018-12-17/

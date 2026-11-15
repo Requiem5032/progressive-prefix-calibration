@@ -1,0 +1,13 @@
+Location: NIC/MANAGUA  window=2019-02-04 to 2020-06-01  scale=admin1  (gru Model 3, 14 params)
+  70 weeks, 57837 cases, prior=156.8
+
+=== 2019-02-04 — prefixes [35, 47, 58, 70] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      35     0.0311     0.0775
+      47     0.0287     0.0814
+      58     0.0318     0.0549
+      70     0.1072     0.1073
+
+Done. results/fits/gru/plain/NIC_MANAGUA_2019-02-04/

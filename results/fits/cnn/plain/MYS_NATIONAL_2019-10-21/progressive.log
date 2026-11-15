@@ -1,0 +1,13 @@
+Location: MYS/NATIONAL  window=2019-10-21 to 2020-04-13  scale=admin0  (cnn Model 3, 14 params)
+  26 weeks, 61062 cases, prior=1617.0
+
+=== 2019-10-21 — prefixes [13, 17, 22, 26] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      13     0.0043     0.6960
+      17     0.0078     0.2231
+      22     0.0149     0.0997
+      26     0.0829     0.0829
+
+Done. results/fits/cnn/plain/MYS_NATIONAL_2019-10-21/

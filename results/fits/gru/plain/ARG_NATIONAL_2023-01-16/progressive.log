@@ -1,0 +1,13 @@
+Location: ARG/NATIONAL  window=2023-01-16 to 2023-08-14  scale=admin0  (gru Model 3, 14 params)
+  31 weeks, 121415 cases, prior=61.9
+
+=== 2023-01-16 — prefixes [16, 21, 26, 31] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      16     0.2801     5.8977
+      21     0.2492     0.8200
+      26     0.1981     0.5401
+      31     0.3214     0.3216
+
+Done. results/fits/gru/plain/ARG_NATIONAL_2023-01-16/

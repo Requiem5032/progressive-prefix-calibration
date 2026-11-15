@@ -1,0 +1,13 @@
+Location: SGP/NATIONAL  window=2015-10-19 to 2016-05-30  scale=admin0  (transformer Model 3 + climate, 17 params)
+  32 weeks, 11579 cases, prior=102.2, T=26.7C, R=7.8mm
+
+=== 2015-10-19 — prefixes [16, 21, 27, 32] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      16     0.0307     0.3077
+      21     0.0314     0.0340
+      27     0.1578     0.1711
+      32     0.1618     0.1618
+
+Done. results/fits/transformer/climate/SGP_NATIONAL_2015-10-19/

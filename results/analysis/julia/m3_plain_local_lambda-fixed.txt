@@ -1,0 +1,27 @@
+[ Info: Summary of the model:
+[ Info: State variables: Ms, Me, Mi, Hs, He, Hi, Hr
+[ Info: Parameters: bh, bm, gh, mum, thh, thm
+[ Info: Inputs: 
+[ Info: Outputs: y
+# structural_m3_plain.jl  2026-09-19 09:06
+# Julia 1.13.0, StructuralIdentifiability.jl 0.5.33
+# flags: --local-only --fix-lambda
+
+Model 3 (plain), Lambda fixed to 1: output y = theta_h * He
+
+== Local identifiability ==
+  Ms(t)     locally identifiable
+  Me(t)     locally identifiable
+  Mi(t)     locally identifiable
+  Hs(t)     locally identifiable
+  He(t)     locally identifiable
+  Hi(t)     locally identifiable
+  Hr(t)     locally identifiable
+  bh        locally identifiable
+  bm        locally identifiable
+  gh        locally identifiable
+  mum       locally identifiable
+  thh       locally identifiable
+  thm       locally identifiable
+
+== Global identifiability: not run (--local-only) ==

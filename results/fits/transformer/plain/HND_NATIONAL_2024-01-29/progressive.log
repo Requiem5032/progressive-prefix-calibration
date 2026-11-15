@@ -1,0 +1,13 @@
+Location: HND/NATIONAL  window=2024-01-29 to 2024-12-23  scale=admin0  (transformer Model 3, 14 params)
+  48 weeks, 174269 cases, prior=485.7
+
+=== 2024-01-29 — prefixes [24, 32, 40, 48] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      24     0.0259     3.1343
+      32     0.0231     0.6210
+      40     0.0186     0.0326
+      48     0.0174     0.0186
+
+Done. results/fits/transformer/plain/HND_NATIONAL_2024-01-29/

@@ -1,0 +1,13 @@
+Location: BRA/SAO PAULO  window=2023-08-28 to 2024-10-21  scale=admin1  (gru Model 3 + climate, 17 params)
+  61 weeks, 2153704 cases, prior=3989.0, T=23.8C, R=2.2mm
+
+=== 2023-08-28 — prefixes [30, 41, 51, 61] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      30     0.0327     3.2204
+      41     0.0546     2.4586
+      51     0.0292     0.3462
+      61     0.0963     0.0963
+
+Done. results/fits/gru/climate/BRA_SAO_PAULO_2023-08-28/

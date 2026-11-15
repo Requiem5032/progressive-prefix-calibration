@@ -1,0 +1,13 @@
+Location: NIC/MANAGUA  window=2019-02-04 to 2020-06-01  scale=admin1  (fnn Model 3 + climate, 17 params)
+  70 weeks, 57837 cases, prior=156.8, T=28.6C, R=3.6mm
+
+=== 2019-02-04 — prefixes [35, 47, 58, 70] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      35     0.0313     0.0654
+      47     0.0314     0.0632
+      58     0.0311     0.0559
+      70     0.0437     0.0438
+
+Done. results/fits/fnn/climate/NIC_MANAGUA_2019-02-04/

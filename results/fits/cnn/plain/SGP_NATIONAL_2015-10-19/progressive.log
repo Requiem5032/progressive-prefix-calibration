@@ -1,0 +1,13 @@
+Location: SGP/NATIONAL  window=2015-10-19 to 2016-05-30  scale=admin0  (cnn Model 3, 14 params)
+  32 weeks, 11579 cases, prior=102.2
+
+=== 2015-10-19 — prefixes [16, 21, 27, 32] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      16     0.0322     1.0359
+      21     0.0297     0.1203
+      27     0.0282     0.0425
+      32     0.1618     0.1618
+
+Done. results/fits/cnn/plain/SGP_NATIONAL_2015-10-19/

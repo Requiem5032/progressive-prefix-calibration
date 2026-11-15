@@ -1,0 +1,13 @@
+Location: BRA/SAO PAULO  window=2018-11-26 to 2019-08-26  scale=admin1  (fnn Model 3, 14 params)
+  40 weeks, 431802 cases, prior=4129.9
+
+=== 2018-11-26 — prefixes [20, 27, 33, 40] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      20     0.0383     3.5542
+      27     0.0467     2.4362
+      33     0.0770     0.1218
+      40     0.0637     0.0637
+
+Done. results/fits/fnn/plain/BRA_SAO_PAULO_2018-11-26/

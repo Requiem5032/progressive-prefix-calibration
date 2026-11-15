@@ -1,0 +1,14 @@
+Location: HND/NATIONAL  window=2024-01-29 to 2024-12-23  scale=admin0  (cnn Model 3 + climate, 17 params)
+  48 weeks, 174269 cases, prior=485.7, T=22.7C, R=5.0mm
+
+=== 2024-01-29 — prefixes [24, 32, 40, 48] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      24     0.0275     6.1648
+      32     0.0293     0.3852
+      40     0.0184     0.0198
+      48     0.0165     0.0165
+2026/11/05 15:01:29 INFO mlflow.tracking.fluent: Experiment with name 'cnn_epiwindow_manual_m3_climate_10locations_2epidemics' does not exist. Creating a new experiment.
+
+Done. results/fits/cnn/climate/HND_NATIONAL_2024-01-29/

@@ -1,0 +1,13 @@
+Location: SGP/NATIONAL  window=2020-03-16 to 2021-01-18  scale=admin0  (gru Model 3 + climate, 17 params)
+  44 weeks, 31753 cases, prior=116.3, T=26.6C, R=12.2mm
+
+=== 2020-03-16 — prefixes [22, 29, 37, 44] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      22     0.0072     0.6120
+      29     0.0069     0.1607
+      37     0.0087     0.0173
+      44     0.4147     0.4147
+
+Done. results/fits/gru/climate/SGP_NATIONAL_2020-03-16/

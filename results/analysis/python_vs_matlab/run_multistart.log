@@ -1,0 +1,123 @@
+=== python plain Sat Nov  7 01:40:12 AM EST 2026
+multistart plain: MYS/NATIONAL/2016-11-14  T=49  prefix t=49  14 params  100 LHS starts, max_nfev 2000, 4 workers
+opts: search_rtol 1e-05  fit_to_prefix False  ls_tol 1e-10
+bounds mode: lizarralde (published intervals; does NOT contain the known optimum)
+bounds (natural space):
+  Ms           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Me           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Mi           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Hs           [      0.0001,        10000]  start          1   start/10000..start*10000
+  He           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Hi           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Hr           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Lambda       [       2e-05,         2000]  start        0.2   start/10000..start*10000
+  mu_m         [        0.16,          0.2]  start      0.196   Lizarralde
+  theta_m      [        0.58,         0.88]  start       0.58   Lizarralde   <- start outside box
+  beta_m       [       0.001,            4]  start      0.134   Lizarralde
+  theta_h      [         0.7,         1.75]  start       0.79   Lizarralde
+  beta_h       [       0.001,            4]  start      1.717   Lizarralde
+  gamma_h      [         0.5,         1.75]  start       1.75   Lizarralde
+  5/100 done, 46s, best window MSE 0.01077
+  10/100 done, 82s, best window MSE 0.01019
+  15/100 done, 129s, best window MSE 0.01019
+  20/100 done, 156s, best window MSE 0.00996
+  25/100 done, 176s, best window MSE 0.00996
+  30/100 done, 209s, best window MSE 0.00996
+  35/100 done, 239s, best window MSE 0.00996
+  40/100 done, 275s, best window MSE 0.00996
+  45/100 done, 296s, best window MSE 0.00996
+  50/100 done, 349s, best window MSE 0.00996
+  55/100 done, 379s, best window MSE 0.00996
+  60/100 done, 405s, best window MSE 0.00996
+  65/100 done, 444s, best window MSE 0.00996
+  70/100 done, 470s, best window MSE 0.00996
+  75/100 done, 515s, best window MSE 0.00996
+  80/100 done, 552s, best window MSE 0.00996
+  85/100 done, 579s, best window MSE 0.00996
+  90/100 done, 622s, best window MSE 0.00996
+  95/100 done, 652s, best window MSE 0.00996
+  100/100 done, 676s, best window MSE 0.00996
+
+100/100 runs converged, 676s wall, 2661s CPU, median 25.29s/run (median nfev 54)
+best window MSE 0.00996; 1 starts within 1 % of it (1.0 %)
+MSE quantiles: {0: 0.00996, 0.01: 0.0101, 0.05: 0.01057, 0.25: 0.01105, 0.5: 0.01396, 0.75: 0.01522, 1.0: 0.07092}
+wrote results/analysis/python_vs_matlab/ms_python_plain.json
+=== python climate Sat Nov  7 01:51:30 AM EST 2026
+multistart climate: MYS/NATIONAL/2016-11-14  T=49  prefix t=49  17 params  100 LHS starts, max_nfev 2000, 4 workers
+opts: search_rtol 1e-05  fit_to_prefix False  ls_tol 1e-10
+bounds mode: lizarralde (published intervals; does NOT contain the known optimum)
+bounds (natural space):
+  Ms           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Me           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Mi           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Hs           [      0.0001,        10000]  start          1   start/10000..start*10000
+  He           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Hi           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Hr           [      0.0001,        10000]  start          1   start/10000..start*10000
+  Lambda_base  [        0.02,            2]  start        0.2   start/10..start*10 (climate band)
+  theta_m      [        0.58,         0.88]  start       0.58   Lizarralde   <- start outside box
+  beta_m       [       0.001,            4]  start      0.134   Lizarralde
+  beta_h       [       0.001,            4]  start      1.717   Lizarralde
+  theta_h      [         0.7,         1.75]  start       0.79   Lizarralde
+  gamma_h      [         0.5,         1.75]  start       1.75   Lizarralde
+  s_Lambda     [         0.1,           10]  start          1   start/10..start*10 (climate band)
+  c_M          [       0.001,          0.1]  start       0.01   start/10..start*10 (climate band)
+  a_Lambda     [       0.001,          0.1]  start       0.01   start/10..start*10 (climate band)
+  r_Lambda     [       0.001,          0.1]  start       0.01   start/10..start*10 (climate band)
+  5/100 done, 122s, best window MSE 0.02010
+  10/100 done, 196s, best window MSE 0.01345
+  15/100 done, 325s, best window MSE 0.01345
+  20/100 done, 449s, best window MSE 0.01345
+  25/100 done, 538s, best window MSE 0.01345
+  30/100 done, 613s, best window MSE 0.01345
+  35/100 done, 761s, best window MSE 0.01345
+  40/100 done, 824s, best window MSE 0.01345
+  45/100 done, 915s, best window MSE 0.01345
+  50/100 done, 1034s, best window MSE 0.01345
+  55/100 done, 1149s, best window MSE 0.01345
+  60/100 done, 1249s, best window MSE 0.01345
+  65/100 done, 1372s, best window MSE 0.01345
+  70/100 done, 1406s, best window MSE 0.01345
+  75/100 done, 1515s, best window MSE 0.01345
+  80/100 done, 1615s, best window MSE 0.01345
+  85/100 done, 1722s, best window MSE 0.01345
+  90/100 done, 1814s, best window MSE 0.01345
+  95/100 done, 1923s, best window MSE 0.01345
+  100/100 done, 2059s, best window MSE 0.01345
+
+100/100 runs converged, 2059s wall, 8003s CPU, median 75.03s/run (median nfev 48)
+best window MSE 0.01345; 1 starts within 1 % of it (1.0 %)
+MSE quantiles: {0: 0.01345, 0.01: 0.01379, 0.05: 0.02005, 0.25: 0.02837, 0.5: 0.02873, 0.75: 0.18716, 1.0: 0.90829}
+wrote results/analysis/python_vs_matlab/ms_python_climate.json
+=== matlab plain Sat Nov  7 02:25:51 AM EST 2026
+plain agreement at theta_best: max|rel| on signal weeks 1.282e-04, dMSE 5.06e-06
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+
+plain: 100 starts, tol 1e-10, MaxIterations 2000, MaxFunctionEvaluations 30000, 4 workers
+
+=== MATLAB result (plain)
+converged      100/100
+wall           329 s, summed per-start 1241 s
+median/start   11.05 s   (median funcCount 12862, iterations 856)
+best MSE       0.009824
+median MSE     0.013943
+wrote ../results/analysis/python_vs_matlab/ms_matlab_plain.mat
+=== matlab climate Sat Nov  7 02:32:12 AM EST 2026
+climate agreement at theta_best: max|rel| on signal weeks 2.973e-04, dMSE 6.48e-05
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+
+climate: 100 starts, tol 1e-10, MaxIterations 2000, MaxFunctionEvaluations 36000, 4 workers
+
+=== MATLAB result (climate)
+converged      100/100
+wall           1203 s, summed per-start 4540 s
+median/start   64.17 s   (median funcCount 36018, iterations 2000)
+best MSE       2.240163
+median MSE     45.496223
+wrote ../results/analysis/python_vs_matlab/ms_matlab_climate.mat
+=== compare Sat Nov  7 02:53:05 AM EST 2026
+{'model': 'plain', 'starts': 100, 'cpu_model': '11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz', 'converged_python': 100, 'converged_matlab': 100, 'wall_s_python': 676.061081, 'wall_s_matlab': 329.242743, 'workers_python': 4, 'workers_matlab': 4, 'sum_secs_python': 2661.177893, 'sum_secs_matlab': 1240.549872, 'median_secs_per_start_python': 25.28645, 'median_secs_per_start_matlab': 11.045326, 'speedup_matlab_sum_secs': 2.14516, 'median_nfev_python': 54.0, 'median_funccount_matlab': 12862.5, 'median_iterations_matlab': 856.5, 'best_mse_python': 0.00996, 'best_start_python': 19, 'best_mse_matlab': 0.009824, 'best_start_matlab': 19, 'best_mse_python_theta_f64': 0.009972, 'best_mse_matlab_theta_f64': 0.009826, 'best_gap_pct_same_solver_f64': -1.47092, 'median_mse_python': 0.013962, 'median_mse_matlab': 0.013943, 'within_1pct_python': 1, 'within_1pct_matlab': 8, 'python_better_starts': 25, 'median_abs_rel_ode45_vs_torch_f64_pct': 0.022511, 'best_theta_python': '{"Ms": 45.854412, "Me": 0.104142, "Mi": 1.427193, "Hs": 1791.596314, "He": 7.685885, "Hi": 25.864139, "Hr": 15.315778, "Lambda": 10.243723, "mu_m": 0.161151, "theta_m": 0.58015, "beta_m": 0.867391, "theta_h": 0.887594, "beta_h": 0.146525, "gamma_h": 0.500001}', 'best_theta_matlab': '{"Ms": 61.861093, "Me": 0.000266, "Mi": 9.215672, "Hs": 1732.871095, "He": 9.726196, "Hi": 30.379767, "Hr": 0.017372, "Lambda": 17.19438, "mu_m": 0.16, "theta_m": 0.58, "beta_m": 3.992695, "theta_h": 0.7, "beta_h": 0.036645, "gamma_h": 0.5}'}
+{'model': 'climate', 'starts': 100, 'cpu_model': '11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz', 'converged_python': 100, 'converged_matlab': 100, 'wall_s_python': 2058.904135, 'wall_s_matlab': 1202.816441, 'workers_python': 4, 'workers_matlab': 4, 'sum_secs_python': 8002.669317, 'sum_secs_matlab': 4539.537116, 'median_secs_per_start_python': 75.02816, 'median_secs_per_start_matlab': 64.165616, 'speedup_matlab_sum_secs': 1.762882, 'median_nfev_python': 48.0, 'median_funccount_matlab': 36018.0, 'median_iterations_matlab': 2000.0, 'best_mse_python': 0.013446, 'best_start_python': 9, 'best_mse_matlab': 2.240163, 'best_start_matlab': 84, 'best_mse_python_theta_f64': 0.013482, 'best_mse_matlab_theta_f64': 2.241603, 'best_gap_pct_same_solver_f64': 16526.816868, 'median_mse_python': 0.028733, 'median_mse_matlab': 45.496223, 'within_1pct_python': 1, 'within_1pct_matlab': 1, 'python_better_starts': 100, 'median_abs_rel_ode45_vs_torch_f64_pct': 0.000432, 'best_theta_python': '{"Ms": 3.590587, "Me": 0.093602, "Mi": 0.033741, "Hs": 2538.756835, "He": 11.099774, "Hi": 0.003839, "Hr": 0.003807, "Lambda_base": 1.030903, "theta_m": 0.853254, "beta_m": 1.966285, "beta_h": 0.154623, "theta_h": 0.700178, "gamma_h": 0.678091, "s_Lambda": 0.1, "c_M": 0.001228, "a_Lambda": 0.001093, "r_Lambda": 0.001}', 'best_theta_matlab': '{"Ms": 4490.05229, "Me": 0.050329, "Mi": 0.001344, "Hs": 12.674092, "He": 7.750476, "Hi": 9958.961738, "Hr": 7654.372527, "Lambda_base": 0.027553, "theta_m": 0.667866, "beta_m": 2.02617, "beta_h": 2.801211, "theta_h": 1.610013, "gamma_h": 0.508841, "s_Lambda": 2.834554, "c_M": 0.001293, "a_Lambda": 0.027237, "r_Lambda": 0.023323}'}
+=== done Sat Nov  7 02:54:11 AM EST 2026

@@ -1,0 +1,13 @@
+Location: MYS/NATIONAL  window=2016-11-14 to 2017-10-16  scale=admin0  (gru Model 3 + climate, 17 params)
+  49 weeks, 80568 cases, prior=831.9, T=24.3C, R=10.1mm
+
+=== 2016-11-14 — prefixes [24, 33, 41, 49] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      24     0.0083     0.1224
+      33     0.0112     0.1672
+      41     0.0365     0.0845
+      49     0.0605     0.0606
+
+Done. results/fits/gru/climate/MYS_NATIONAL_2016-11-14/

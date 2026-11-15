@@ -1,0 +1,13 @@
+climate agreement at theta_best: max|rel| on signal weeks 2.973e-04, dMSE 6.48e-05
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+
+climate: 100 starts, tol 1e-10, MaxIterations 2000, MaxFunctionEvaluations 70000, 4 workers, FD central step 0.0001, search RelTol 1e-08
+
+=== MATLAB result (climate)
+converged      100/100
+wall           963 s, summed per-start 3646 s
+median/start   28.92 s   (median funcCount 5302, iterations 150)
+best MSE       0.011972
+median MSE     0.028705
+wrote ../results/analysis/python_vs_matlab/ms_matlab_climate_rtol1e-8_central.mat

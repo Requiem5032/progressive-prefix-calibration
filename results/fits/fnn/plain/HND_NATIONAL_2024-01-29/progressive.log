@@ -1,0 +1,13 @@
+Location: HND/NATIONAL  window=2024-01-29 to 2024-12-23  scale=admin0  (fnn Model 3, 14 params)
+  48 weeks, 174269 cases, prior=485.7
+
+=== 2024-01-29 — prefixes [24, 32, 40, 48] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      24     0.0264     5.4150
+      32     0.0219     0.8889
+      40     0.0182     0.0224
+      48     1.0834     1.0834
+
+Done. results/fits/fnn/plain/HND_NATIONAL_2024-01-29/

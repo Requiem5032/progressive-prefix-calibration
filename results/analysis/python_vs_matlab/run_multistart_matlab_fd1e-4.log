@@ -1,0 +1,26 @@
+climate agreement at theta_best: max|rel| on signal weeks 2.973e-04, dMSE 6.48e-05
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+
+climate: 100 starts, tol 1e-10, MaxIterations 2000, MaxFunctionEvaluations 36000, 4 workers, FD step 0.0001
+
+=== MATLAB result (climate)
+converged      100/100
+wall           35 s, summed per-start 131 s
+median/start   1.14 s   (median funcCount 558, iterations 30)
+best MSE       0.046873
+median MSE     6.907857
+wrote ../results/analysis/python_vs_matlab/ms_matlab_climate_fd1e-4.mat
+plain agreement at theta_best: max|rel| on signal weeks 1.282e-04, dMSE 5.06e-06
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+
+plain: 100 starts, tol 1e-10, MaxIterations 2000, MaxFunctionEvaluations 30000, 4 workers, FD step 0.0001
+
+=== MATLAB result (plain)
+converged      100/100
+wall           257 s, summed per-start 988 s
+median/start   8.42 s   (median funcCount 9150, iterations 609)
+best MSE       0.009824
+median MSE     0.013943
+wrote ../results/analysis/python_vs_matlab/ms_matlab_plain_fd1e-4.mat

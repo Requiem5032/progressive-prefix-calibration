@@ -1,0 +1,13 @@
+Location: COL/VALLE  window=2019-07-08 to 2020-09-28  scale=admin1  (cnn Model 3 + climate, 17 params)
+  65 weeks, 31862 cases, prior=148.3, T=19.2C, R=6.8mm
+
+=== 2019-07-08 — prefixes [32, 43, 54, 65] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      32     0.0126     8.4663
+      43     0.0429     0.0741
+      54     0.0369     0.1190
+      65     0.0430     0.0430
+
+Done. results/fits/cnn/climate/COL_VALLE_2019-07-08/

@@ -1,0 +1,13 @@
+Location: PER/PIURA  window=2017-02-20 to 2017-08-28  scale=admin1  (transformer Model 3 + climate, 17 params)
+  28 weeks, 43147 cases, prior=51.2, T=23.1C, R=6.4mm
+
+=== 2017-02-20 — prefixes [14, 19, 23, 28] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      14     0.0131     0.0866
+      19     0.0094     0.0273
+      23     0.0104     0.0119
+      28     0.0111     0.0136
+
+Done. results/fits/transformer/climate/PER_PIURA_2017-02-20/

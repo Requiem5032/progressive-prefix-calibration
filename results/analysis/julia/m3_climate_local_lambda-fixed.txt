@@ -1,0 +1,33 @@
+# structural_m3_climate.jl  2026-09-19 21:37
+# Julia 1.13.0, StructuralIdentifiability.jl 0.5.33
+# flags: --local-only --fix-lambda
+
+Model 3 + climate, Lambda_base fixed to 1: inputs T, Td, R, Rd; output y = theta_h * He
+
+== Local identifiability (started 21:37:56) ==
+  gT(t)     NOT identifiable
+  Eg(t)     NOT identifiable
+  Ms(t)     NOT identifiable
+  Me(t)     NOT identifiable
+  Mi(t)     NOT identifiable
+  Hs(t)     locally identifiable
+  He(t)     locally identifiable
+  Hi(t)     locally identifiable
+  Hr(t)     locally identifiable
+  aL        locally identifiable
+  bh        locally identifiable
+  bm        locally identifiable
+  cM        locally identifiable
+  gh        locally identifiable
+  rL        locally identifiable
+  sL        NOT identifiable
+  thh       locally identifiable
+  thm       locally identifiable
+# local finished 21:38:04
+[ Info: Summary of the model:
+[ Info: State variables: gT, Eg, Ms, Me, Mi, Hs, He, Hi, Hr
+[ Info: Parameters: aL, bh, bm, cM, gh, rL, sL, thh, thm
+[ Info: Inputs: Rd, R, T, Td
+[ Info: Outputs: y
+
+== Global identifiability: not run (--local-only) ==

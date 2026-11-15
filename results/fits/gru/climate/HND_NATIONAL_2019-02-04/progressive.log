@@ -1,0 +1,13 @@
+Location: HND/NATIONAL  window=2019-02-04 to 2020-04-06  scale=admin0  (gru Model 3 + climate, 17 params)
+  62 weeks, 141540 cases, prior=441.6, T=22.6C, R=2.8mm
+
+=== 2019-02-04 — prefixes [31, 41, 52, 62] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      31     0.0523     0.8094
+      41     0.0463     0.0888
+      52     0.0403     0.0864
+      62     0.9369     0.9369
+
+Done. results/fits/gru/climate/HND_NATIONAL_2019-02-04/

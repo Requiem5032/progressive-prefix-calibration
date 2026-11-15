@@ -1,0 +1,13 @@
+Location: ARG/NATIONAL  window=2023-08-21 to 2024-06-10  scale=admin0  (fnn Model 3 + climate, 17 params)
+  43 weeks, 606302 cases, prior=61.9, T=18.1C, R=1.6mm
+
+=== 2023-08-21 — prefixes [22, 29, 36, 43] ===
+  target = log1p(weekly cases); MSE in that space
+  Prefix  Train MSE   Full MSE
+------------------------------
+      22     1.9060    19.3888
+      29     1.4975     2.9992
+      36     1.2150     2.7956
+      43     1.1253     1.1253
+
+Done. results/fits/fnn/climate/ARG_NATIONAL_2023-08-21/
