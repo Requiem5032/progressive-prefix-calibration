@@ -19,7 +19,7 @@ src/utils/, src/config/ shared helpers and constants
 scripts/                data pipeline, window selection, MATLAB bridge, analysis, figures
 matlab/                 the multistart least-squares baseline (lsqcurvefit + ode45)
 julia/                  structural identifiability (StructuralIdentifiability.jl)
-results/fits/           360 results.json: the fits the paper reports
+results/fits/           200 results.json: the fits the paper reports
 results/analysis/       the generated report and CSV tables
 environment.yaml        conda environment
 ```
@@ -61,9 +61,9 @@ multistart):
 python main.py --method cnn --all --workers 4            # and gru, transformer, fnn
 python main.py --method cnn --climate --all --workers 4
 python -m scripts.export_matlab_allwindows               # writes the MATLAB inputs
-#   then run matlab/run_allwindows.m
-python -m scripts.summarize_matlab_allwindows
-python -m scripts.multistart_to_results                  # -> results/fits/multistart/
+(cd matlab && matlab -batch "run_allwindows('../results/analysis/python_vs_matlab/allwindows', 4, '../results/analysis/python_vs_matlab/allwindows_rtol1e-8_central', 1e-4, 1e-8, 'central')")
+python -m scripts.summarize_matlab_allwindows --ms-dir results/analysis/python_vs_matlab/allwindows_rtol1e-8_central
+python -m scripts.multistart_to_results --source matlab  # -> results/fits/multistart/
 ```
 
 ## Data
