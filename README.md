@@ -18,7 +18,6 @@ src/mlcore/             the four neural calibrators
 src/utils/, src/config/ shared helpers and constants
 scripts/                data pipeline, window selection, MATLAB bridge, analysis, figures
 matlab/                 the multistart least-squares baseline (lsqcurvefit + ode45)
-julia/                  structural identifiability (StructuralIdentifiability.jl)
 results/fits/           200 results.json: the fits the paper reports
 results/analysis/       the generated report and CSV tables
 environment.yaml        conda environment
