@@ -46,9 +46,27 @@ def load_weekly_data():
     weekly = df[df['T_res'] == 'Week'].copy()
     # OpenDengue calendar_start_date = Sunday.  Shift to Monday (ISO).
     weekly['date'] = pd.to_datetime(weekly['calendar_start_date']) + pd.Timedelta(days=1)
+    weekly = drop_district_rows_under_region_total(weekly)
     weekly = weekly.sort_values(['ISO_A0', 'adm_1_name', 'date'])
     print(f"  {len(weekly):,} weekly records from {weekly['ISO_A0'].nunique()} countries")
     return weekly
+
+
+def drop_district_rows_under_region_total(weekly: pd.DataFrame) -> pd.DataFrame:
+    """In a week where a region reports its own total (S_res == 'Admin1'), drop that region's
+    district rows (S_res == 'Admin2', same adm_1_name and date).
+
+    Callers sum every row of a region per week; the district rows are already inside the region's
+    own total, so keeping both counts those cases twice (e.g. PER/PIURA 2007-2013). Weeks with only
+    district rows, or only the region's own row, are unchanged.
+    """
+    keys = ['ISO_A0', 'adm_1_name', 'date']
+    a1 = weekly.loc[weekly['S_res'] == 'Admin1', keys].drop_duplicates()
+    a1['_has_admin1'] = True
+    w = weekly.merge(a1, on=keys, how='left')
+    drop = (w['S_res'] == 'Admin2') & w['_has_admin1'].fillna(False).astype(bool)
+    print(f"  dropped {int(drop.sum()):,} district rows in weeks where their region reports its own total")
+    return w.loc[~drop].drop(columns='_has_admin1').reset_index(drop=True)
 
 
 def extract_windows(weekly: pd.DataFrame, min_weeks: int = 52,

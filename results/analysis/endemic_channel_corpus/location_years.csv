@@ -313,14 +313,14 @@ admin1,COL,CUNDINAMARCA,2019,12,True,1,21.0,False,True,2019.0,21.0,False,True
 admin1,COL,CUNDINAMARCA,2020,13,True,1,15.0,True,True,2019.0,21.0,True,True
 admin1,COL,CUNDINAMARCA,2021,14,False,0,,False,False,,,,True
 admin1,COL,CUNDINAMARCA,2022,15,False,0,,False,False,,,,True
-admin1,COL,GUAJIRA,2012,5,True,2,4.0,,True,2012.0,43.0,False,True
-admin1,COL,GUAJIRA,2013,6,True,0,,True,True,2012.0,43.0,True,True
-admin1,COL,GUAJIRA,2014,7,True,2,22.0,True,True,2012.0,43.0,True,True
-admin1,COL,GUAJIRA,2015,8,True,2,39.0,False,False,,,,True
-admin1,COL,GUAJIRA,2018,9,True,4,3.0,False,True,2018.0,43.0,False,True
-admin1,COL,GUAJIRA,2019,10,True,1,52.0,True,True,2018.0,43.0,True,True
-admin1,COL,GUAJIRA,2021,11,True,1,38.0,False,True,2021.0,38.0,False,False
-admin1,COL,GUAJIRA,2022,12,True,0,,True,True,2021.0,38.0,True,True
+admin1,COL,GUAJIRA,2012,5,True,2,1.0,,False,,,,True
+admin1,COL,GUAJIRA,2013,6,True,4,3.0,False,True,2013.0,32.0,False,True
+admin1,COL,GUAJIRA,2014,7,True,3,4.0,True,True,2013.0,32.0,True,True
+admin1,COL,GUAJIRA,2015,8,True,2,39.0,False,True,2015.0,49.0,False,True
+admin1,COL,GUAJIRA,2018,9,True,7,5.0,False,True,2018.0,49.0,False,True
+admin1,COL,GUAJIRA,2019,10,True,2,3.0,False,True,2019.0,3.0,False,True
+admin1,COL,GUAJIRA,2021,11,True,1,36.0,False,True,2021.0,36.0,False,False
+admin1,COL,GUAJIRA,2022,12,True,0,,True,True,2021.0,36.0,True,True
 admin1,COL,GUAVIARE,2011,5,True,1,12.0,,False,,,,False
 admin1,COL,GUAVIARE,2013,6,True,4,17.0,False,True,2013.0,17.0,False,True
 admin1,COL,GUAVIARE,2014,7,True,3,1.0,False,True,2014.0,8.0,False,True
@@ -403,15 +403,15 @@ admin1,COL,QUINDIO,2018,12,False,0,,False,False,,,,True
 admin1,COL,QUINDIO,2019,13,False,0,,False,False,,,,True
 admin1,COL,QUINDIO,2020,14,False,0,,False,False,,,,True
 admin1,COL,QUINDIO,2021,15,False,0,,False,False,,,,False
-admin1,COL,RISARALDA,2011,5,False,0,,,False,,,,True
+admin1,COL,RISARALDA,2011,5,True,1,47.0,,False,,,,True
 admin1,COL,RISARALDA,2012,6,False,0,,False,False,,,,True
 admin1,COL,RISARALDA,2013,7,False,0,,False,False,,,,True
-admin1,COL,RISARALDA,2014,8,False,0,,False,False,,,,True
-admin1,COL,RISARALDA,2015,9,True,3,19.0,False,True,2015.0,35.0,False,True
-admin1,COL,RISARALDA,2016,10,True,0,,True,True,2015.0,35.0,True,True
+admin1,COL,RISARALDA,2014,8,True,5,6.0,False,False,,,,True
+admin1,COL,RISARALDA,2015,9,True,3,1.0,False,True,2015.0,31.0,False,True
+admin1,COL,RISARALDA,2016,10,True,3,17.0,True,True,2016.0,17.0,False,True
 admin1,COL,RISARALDA,2017,11,False,0,,False,False,,,,False
-admin1,COL,RISARALDA,2019,12,False,0,,False,False,,,,True
-admin1,COL,RISARALDA,2020,13,True,2,3.0,False,False,,,,True
+admin1,COL,RISARALDA,2019,12,True,1,52.0,False,False,,,,True
+admin1,COL,RISARALDA,2020,13,True,1,20.0,True,True,2019.0,52.0,True,True
 admin1,COL,RISARALDA,2021,14,False,0,,False,False,,,,False
 admin1,COL,SANTANDER,2011,5,False,0,,,False,,,,True
 admin1,COL,SANTANDER,2012,6,True,1,46.0,False,True,2012.0,46.0,False,True
@@ -887,45 +887,45 @@ admin1,PAN,LOS SANTOS,2021,5,False,0,,,False,,,,False
 admin1,PAN,NGOBE BUGLE,2021,5,True,3,26.0,,True,2021.0,43.0,False,False
 admin1,PAN,PANAMA,2021,5,True,1,44.0,,True,2021.0,44.0,False,True
 admin1,PAN,VERAGUAS,2021,5,False,0,,,False,,,,False
-admin1,PER,AMAZONAS,2014,5,False,0,,,False,,,,True
-admin1,PER,AMAZONAS,2020,6,True,2,40.0,,True,2020.0,50.0,False,True
-admin1,PER,AMAZONAS,2021,7,True,1,15.0,True,True,2020.0,50.0,True,True
-admin1,PER,AMAZONAS,2022,8,True,1,11.0,True,True,2022.0,11.0,False,True
-admin1,PER,AMAZONAS,2023,9,True,2,42.0,True,True,2022.0,11.0,True,True
+admin1,PER,AMAZONAS,2014,5,True,1,31.0,,True,2014.0,31.0,False,True
+admin1,PER,AMAZONAS,2020,6,True,3,14.0,,True,2020.0,38.0,False,True
+admin1,PER,AMAZONAS,2021,7,True,1,15.0,True,True,2020.0,38.0,True,True
+admin1,PER,AMAZONAS,2022,8,True,1,10.0,True,True,2022.0,10.0,False,True
+admin1,PER,AMAZONAS,2023,9,True,0,,True,True,2022.0,10.0,True,True
 admin1,PER,AYACUCHO,2020,5,True,2,28.0,False,True,2020.0,41.0,False,False
 admin1,PER,AYACUCHO,2021,6,True,3,27.0,True,True,2020.0,41.0,True,True
 admin1,PER,AYACUCHO,2022,7,False,0,,False,False,,,,True
 admin1,PER,AYACUCHO,2023,8,False,0,,False,False,,,,True
-admin1,PER,CAJAMARCA,2012,5,True,1,4.0,,True,2012.0,4.0,False,True
-admin1,PER,CAJAMARCA,2013,6,True,1,46.0,False,True,2013.0,46.0,False,True
-admin1,PER,CAJAMARCA,2014,7,False,0,,False,False,,,,True
-admin1,PER,CAJAMARCA,2021,8,True,3,5.0,False,True,2021.0,19.0,False,True
-admin1,PER,CAJAMARCA,2022,9,True,1,52.0,True,True,2021.0,19.0,True,True
-admin1,PER,CAJAMARCA,2023,10,True,0,,True,True,2022.0,52.0,True,True
+admin1,PER,CAJAMARCA,2012,5,True,2,4.0,,True,2012.0,4.0,False,True
+admin1,PER,CAJAMARCA,2013,6,True,1,47.0,False,True,2013.0,47.0,False,True
+admin1,PER,CAJAMARCA,2014,7,True,1,36.0,False,False,,,,True
+admin1,PER,CAJAMARCA,2021,8,True,3,5.0,True,True,2021.0,19.0,False,True
+admin1,PER,CAJAMARCA,2022,9,True,0,,True,True,2021.0,19.0,True,True
+admin1,PER,CAJAMARCA,2023,10,True,0,,True,True,2021.0,19.0,True,True
 admin1,PER,CUSCO,2020,5,True,1,4.0,False,True,2020.0,4.0,False,True
 admin1,PER,CUSCO,2021,6,True,1,40.0,True,True,2020.0,4.0,True,True
 admin1,PER,CUSCO,2022,7,True,0,,True,True,2021.0,40.0,True,True
 admin1,PER,CUSCO,2023,8,True,1,2.0,False,True,2023.0,2.0,False,True
 admin1,PER,HUANUCO,2012,5,True,3,2.0,,True,2012.0,44.0,False,True
-admin1,PER,HUANUCO,2013,6,True,0,,True,True,2012.0,44.0,True,True
-admin1,PER,HUANUCO,2016,7,True,1,1.0,False,True,2016.0,1.0,False,False
+admin1,PER,HUANUCO,2013,6,True,1,4.0,True,False,,,,True
+admin1,PER,HUANUCO,2016,7,True,0,,True,True,2015.0,52.0,True,False
 admin1,PER,HUANUCO,2021,8,True,0,,True,True,2020.0,35.0,True,True
 admin1,PER,HUANUCO,2022,9,True,0,,True,True,2020.0,35.0,True,True
-admin1,PER,HUANUCO,2023,10,True,0,,True,True,2020.0,35.0,True,True
+admin1,PER,HUANUCO,2023,10,True,1,40.0,True,True,2020.0,35.0,True,True
 admin1,PER,ICA,2021,5,True,3,1.0,,True,2021.0,1.0,,True
 admin1,PER,ICA,2022,6,True,3,13.0,True,True,2022.0,13.0,False,False
 admin1,PER,ICA,2023,7,True,1,13.0,True,True,2023.0,13.0,False,True
-admin1,PER,JUNIN,2014,5,True,1,24.0,,False,,,,True
-admin1,PER,JUNIN,2015,6,True,3,8.0,False,True,2015.0,52.0,False,False
-admin1,PER,JUNIN,2016,7,True,1,13.0,True,True,2015.0,52.0,True,False
+admin1,PER,JUNIN,2014,5,True,2,13.0,,False,,,,True
+admin1,PER,JUNIN,2015,6,True,4,6.0,False,True,2015.0,51.0,False,False
+admin1,PER,JUNIN,2016,7,True,0,,True,True,2015.0,51.0,True,False
 admin1,PER,JUNIN,2017,8,False,0,,False,False,,,,False
-admin1,PER,JUNIN,2019,9,True,1,39.0,,True,2019.0,39.0,False,True
+admin1,PER,JUNIN,2019,9,True,2,21.0,,True,2019.0,30.0,False,True
 admin1,PER,JUNIN,2020,10,True,1,2.0,False,True,2020.0,2.0,False,True
 admin1,PER,JUNIN,2021,11,True,0,,True,True,2020.0,2.0,True,True
 admin1,PER,JUNIN,2022,12,True,0,,True,True,2020.0,2.0,True,True
 admin1,PER,JUNIN,2023,13,True,0,,True,True,2020.0,2.0,True,True
-admin1,PER,LA LIBERTAD,2016,5,True,1,9.0,True,True,2016.0,9.0,False,False
-admin1,PER,LA LIBERTAD,2017,6,True,1,12.0,False,True,2017.0,12.0,False,True
+admin1,PER,LA LIBERTAD,2016,5,True,1,51.0,True,True,2015.0,50.0,True,False
+admin1,PER,LA LIBERTAD,2017,6,True,1,11.0,True,True,2017.0,11.0,False,True
 admin1,PER,LA LIBERTAD,2023,7,True,1,15.0,False,True,2023.0,15.0,False,True
 admin1,PER,LAMBAYEQUE,2013,5,False,0,,,False,,,,False
 admin1,PER,LAMBAYEQUE,2015,6,True,2,22.0,True,True,2015.0,22.0,False,True
@@ -934,79 +934,79 @@ admin1,PER,LAMBAYEQUE,2023,8,True,0,,True,True,2022.0,51.0,,True
 admin1,PER,LIMA,2023,5,True,1,3.0,,True,2023.0,3.0,,True
 admin1,PER,LORETO,2005,5,True,3,1.0,,True,2005.0,41.0,False,True
 admin1,PER,LORETO,2006,6,True,3,1.0,False,True,2006.0,1.0,False,True
-admin1,PER,LORETO,2007,7,True,2,1.0,False,True,2007.0,1.0,False,True
-admin1,PER,LORETO,2008,8,True,2,27.0,True,True,2008.0,35.0,False,True
-admin1,PER,LORETO,2009,9,True,0,,True,True,2008.0,35.0,True,True
-admin1,PER,LORETO,2010,10,True,1,52.0,False,True,2010.0,52.0,False,True
-admin1,PER,LORETO,2011,11,True,0,,True,True,2010.0,52.0,True,True
-admin1,PER,LORETO,2012,12,True,1,1.0,False,True,2012.0,1.0,False,True
-admin1,PER,LORETO,2013,13,True,1,8.0,False,True,2013.0,8.0,False,True
-admin1,PER,LORETO,2014,14,True,1,18.0,True,True,2013.0,8.0,True,True
-admin1,PER,LORETO,2015,15,False,0,,False,False,,,,True
-admin1,PER,LORETO,2016,16,False,0,,False,False,,,,True
+admin1,PER,LORETO,2007,7,True,4,4.0,False,True,2007.0,4.0,False,True
+admin1,PER,LORETO,2008,8,True,1,37.0,True,True,2008.0,37.0,False,True
+admin1,PER,LORETO,2009,9,True,0,,True,True,2008.0,37.0,True,True
+admin1,PER,LORETO,2010,10,True,1,51.0,False,True,2010.0,51.0,False,True
+admin1,PER,LORETO,2011,11,True,0,,True,True,2010.0,51.0,True,True
+admin1,PER,LORETO,2012,12,True,3,1.0,False,True,2012.0,45.0,False,True
+admin1,PER,LORETO,2013,13,True,2,10.0,False,True,2013.0,26.0,False,True
+admin1,PER,LORETO,2014,14,True,1,1.0,False,True,2014.0,1.0,False,True
+admin1,PER,LORETO,2015,15,True,0,,True,True,2014.0,1.0,True,True
+admin1,PER,LORETO,2016,16,True,1,44.0,False,True,2016.0,44.0,False,True
 admin1,PER,LORETO,2017,17,False,0,,False,False,,,,True
-admin1,PER,LORETO,2018,18,False,0,,False,False,,,,True
-admin1,PER,LORETO,2019,19,True,1,51.0,False,True,2019.0,51.0,False,True
-admin1,PER,LORETO,2020,20,True,1,30.0,True,True,2019.0,51.0,True,True
-admin1,PER,LORETO,2021,21,True,2,21.0,True,True,2020.0,30.0,True,True
-admin1,PER,LORETO,2022,22,True,1,9.0,False,True,2022.0,9.0,False,True
-admin1,PER,LORETO,2023,23,True,0,,True,True,2022.0,9.0,True,True
-admin1,PER,MADRE DE DIOS,2013,5,True,3,1.0,,True,2013.0,1.0,,True
-admin1,PER,MADRE DE DIOS,2014,6,True,0,,True,True,2013.0,52.0,True,True
-admin1,PER,MADRE DE DIOS,2015,7,False,0,,False,False,,,,True
+admin1,PER,LORETO,2018,18,True,2,42.0,False,True,2018.0,52.0,False,True
+admin1,PER,LORETO,2019,19,True,1,50.0,True,True,2019.0,50.0,False,True
+admin1,PER,LORETO,2020,20,True,1,29.0,True,True,2019.0,50.0,True,True
+admin1,PER,LORETO,2021,21,True,2,21.0,True,True,2020.0,29.0,True,True
+admin1,PER,LORETO,2022,22,True,1,7.0,False,True,2022.0,7.0,False,True
+admin1,PER,LORETO,2023,23,True,1,35.0,True,True,2022.0,7.0,True,True
+admin1,PER,MADRE DE DIOS,2013,5,True,2,1.0,,True,2013.0,1.0,,True
+admin1,PER,MADRE DE DIOS,2014,6,True,1,1.0,False,True,2014.0,1.0,False,True
+admin1,PER,MADRE DE DIOS,2015,7,True,1,40.0,False,False,,,,True
 admin1,PER,MADRE DE DIOS,2016,8,False,0,,False,False,,,,False
-admin1,PER,MADRE DE DIOS,2017,9,False,0,,False,False,,,,True
-admin1,PER,MADRE DE DIOS,2018,10,True,2,1.0,False,True,2018.0,1.0,False,True
-admin1,PER,MADRE DE DIOS,2019,11,True,1,16.0,False,True,2019.0,16.0,False,True
-admin1,PER,MADRE DE DIOS,2021,12,True,0,,True,True,2020.0,51.0,True,True
-admin1,PER,MADRE DE DIOS,2022,13,True,2,4.0,False,True,2022.0,33.0,False,True
-admin1,PER,MADRE DE DIOS,2023,14,True,0,,True,True,2022.0,33.0,True,True
+admin1,PER,MADRE DE DIOS,2017,9,True,1,52.0,False,True,2017.0,52.0,False,True
+admin1,PER,MADRE DE DIOS,2018,10,True,0,,True,True,2017.0,52.0,True,True
+admin1,PER,MADRE DE DIOS,2019,11,True,2,7.0,False,True,2019.0,12.0,False,True
+admin1,PER,MADRE DE DIOS,2021,12,True,1,8.0,True,True,2020.0,50.0,True,True
+admin1,PER,MADRE DE DIOS,2022,13,True,2,3.0,False,True,2022.0,32.0,False,True
+admin1,PER,MADRE DE DIOS,2023,14,True,0,,True,True,2022.0,32.0,True,True
 admin1,PER,PASCO,2021,5,True,0,,True,True,2020.0,39.0,,True
 admin1,PER,PASCO,2023,6,True,1,1.0,,True,2023.0,1.0,,True
-admin1,PER,PIURA,2012,5,True,2,22.0,,True,2012.0,22.0,False,True
-admin1,PER,PIURA,2013,6,True,1,12.0,False,True,2013.0,12.0,False,True
-admin1,PER,PIURA,2014,7,True,2,24.0,False,True,2014.0,24.0,False,True
-admin1,PER,PIURA,2015,8,True,0,,True,True,2014.0,50.0,True,True
-admin1,PER,PIURA,2016,9,True,3,18.0,True,True,2016.0,18.0,False,True
-admin1,PER,PIURA,2017,10,True,4,8.0,True,True,2017.0,8.0,False,True
+admin1,PER,PIURA,2012,5,True,2,25.0,,False,,,,True
+admin1,PER,PIURA,2013,6,True,2,14.0,False,True,2013.0,14.0,False,True
+admin1,PER,PIURA,2014,7,True,1,23.0,False,True,2014.0,23.0,False,True
+admin1,PER,PIURA,2015,8,True,0,,True,True,2014.0,23.0,True,True
+admin1,PER,PIURA,2016,9,True,1,14.0,True,True,2016.0,14.0,False,True
+admin1,PER,PIURA,2017,10,True,2,8.0,True,True,2017.0,8.0,False,True
 admin1,PER,PIURA,2018,11,False,0,,False,False,,,,False
-admin1,PER,PIURA,2021,12,True,1,36.0,False,False,,,,True
-admin1,PER,PIURA,2022,13,True,1,46.0,True,True,2021.0,36.0,True,True
+admin1,PER,PIURA,2021,12,True,1,31.0,False,False,,,,True
+admin1,PER,PIURA,2022,13,True,1,46.0,True,True,2021.0,31.0,True,True
 admin1,PER,PIURA,2023,14,True,0,,True,True,2022.0,46.0,True,True
-admin1,PER,SAN MARTIN,2011,5,True,3,1.0,False,True,2011.0,1.0,False,True
-admin1,PER,SAN MARTIN,2012,6,True,2,1.0,False,True,2012.0,15.0,False,True
+admin1,PER,SAN MARTIN,2011,5,True,2,2.0,False,True,2011.0,2.0,False,True
+admin1,PER,SAN MARTIN,2012,6,True,2,18.0,False,True,2012.0,24.0,False,True
 admin1,PER,SAN MARTIN,2013,7,True,1,10.0,True,True,2013.0,10.0,False,True
-admin1,PER,SAN MARTIN,2014,8,True,0,,True,True,2013.0,10.0,True,True
+admin1,PER,SAN MARTIN,2014,8,True,1,23.0,True,True,2013.0,10.0,True,True
 admin1,PER,SAN MARTIN,2016,9,True,1,30.0,False,False,,,,True
-admin1,PER,SAN MARTIN,2017,10,True,3,18.0,False,True,2017.0,18.0,False,False
-admin1,PER,SAN MARTIN,2019,11,True,1,21.0,False,True,2019.0,21.0,False,True
+admin1,PER,SAN MARTIN,2017,10,True,2,16.0,False,True,2017.0,16.0,False,False
+admin1,PER,SAN MARTIN,2019,11,True,1,18.0,False,True,2019.0,18.0,False,True
 admin1,PER,SAN MARTIN,2020,12,True,1,36.0,True,True,2020.0,36.0,False,True
 admin1,PER,SAN MARTIN,2021,13,True,1,9.0,True,True,2020.0,36.0,True,True
-admin1,PER,SAN MARTIN,2022,14,True,2,9.0,True,True,2022.0,9.0,False,True
+admin1,PER,SAN MARTIN,2022,14,True,1,52.0,True,True,2021.0,9.0,True,True
 admin1,PER,SAN MARTIN,2023,15,True,0,,True,True,2022.0,52.0,True,True
-admin1,PER,TUMBES,2011,5,True,3,34.0,,False,,,,True
-admin1,PER,TUMBES,2012,6,True,1,22.0,False,True,2012.0,22.0,False,True
-admin1,PER,TUMBES,2013,7,True,2,18.0,False,True,2013.0,18.0,False,True
+admin1,PER,TUMBES,2011,5,True,3,33.0,,False,,,,True
+admin1,PER,TUMBES,2012,6,True,1,23.0,False,True,2012.0,23.0,False,True
+admin1,PER,TUMBES,2013,7,False,0,,False,False,,,,True
 admin1,PER,TUMBES,2014,8,True,2,3.0,False,True,2014.0,25.0,False,True
-admin1,PER,TUMBES,2015,9,True,1,50.0,True,True,2014.0,25.0,True,True
-admin1,PER,TUMBES,2016,10,True,1,37.0,False,False,,,,True
+admin1,PER,TUMBES,2015,9,True,1,49.0,True,True,2014.0,25.0,True,True
+admin1,PER,TUMBES,2016,10,True,2,22.0,False,True,2016.0,22.0,False,True
 admin1,PER,TUMBES,2017,11,True,2,3.0,,True,2017.0,12.0,False,False
 admin1,PER,TUMBES,2020,12,True,2,1.0,False,True,2020.0,1.0,False,True
-admin1,PER,TUMBES,2021,13,True,1,52.0,True,True,2020.0,38.0,True,True
+admin1,PER,TUMBES,2021,13,True,2,32.0,True,True,2020.0,38.0,True,True
 admin1,PER,TUMBES,2022,14,True,0,,True,False,,,,False
 admin1,PER,TUMBES,2023,15,True,1,12.0,False,True,2023.0,12.0,False,True
-admin1,PER,UCAYALI,2009,5,True,2,1.0,,True,2009.0,1.0,,True
-admin1,PER,UCAYALI,2011,6,True,3,14.0,,True,2011.0,44.0,False,True
-admin1,PER,UCAYALI,2012,7,True,2,27.0,True,True,2012.0,34.0,False,True
-admin1,PER,UCAYALI,2013,8,True,3,10.0,True,True,2012.0,34.0,True,True
-admin1,PER,UCAYALI,2014,9,True,2,24.0,False,True,2014.0,36.0,False,True
+admin1,PER,UCAYALI,2009,5,True,3,1.0,,True,2009.0,1.0,,True
+admin1,PER,UCAYALI,2011,6,True,2,14.0,,True,2011.0,48.0,False,True
+admin1,PER,UCAYALI,2012,7,True,1,34.0,True,True,2012.0,34.0,False,True
+admin1,PER,UCAYALI,2013,8,True,3,10.0,False,False,,,,True
+admin1,PER,UCAYALI,2014,9,True,1,23.0,False,True,2014.0,23.0,False,True
 admin1,PER,UCAYALI,2015,10,False,0,,False,False,,,,True
-admin1,PER,UCAYALI,2016,11,True,1,13.0,False,False,,,,True
+admin1,PER,UCAYALI,2016,11,True,1,11.0,False,False,,,,True
 admin1,PER,UCAYALI,2017,12,False,0,,False,False,,,,True
 admin1,PER,UCAYALI,2020,13,True,1,9.0,False,True,2020.0,9.0,False,True
-admin1,PER,UCAYALI,2021,14,True,1,14.0,True,True,2021.0,14.0,False,True
-admin1,PER,UCAYALI,2022,15,True,0,,True,True,2021.0,14.0,True,True
-admin1,PER,UCAYALI,2023,16,True,0,,True,True,2021.0,14.0,True,True
+admin1,PER,UCAYALI,2021,14,True,0,,True,True,2020.0,9.0,True,True
+admin1,PER,UCAYALI,2022,15,True,0,,True,True,2020.0,9.0,True,True
+admin1,PER,UCAYALI,2023,16,True,0,,True,True,2020.0,9.0,True,True
 admin0,ABW,NATIONAL,2023,5,True,2,1.0,,True,2023.0,1.0,,False
 admin0,ABW,NATIONAL,2024,6,True,2,5.0,False,True,2024.0,5.0,False,False
 admin0,ARG,NATIONAL,2019,5,True,1,14.0,,True,2019.0,14.0,False,True
