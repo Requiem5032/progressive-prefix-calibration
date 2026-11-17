@@ -3,10 +3,9 @@
 7 state variables + 1 cumulative tracker = 8 ODE states:
   C_H, Ms, Me, Mi, Hs, He, Hi, Hr
 
-Running-CV normalized space: states and parameters are in natural
-(normalized) space.  C_H starts at 0.01.  Parameters are NOT directly
-interpretable as biological rates; they are optimised for predictive
-fidelity only.
+No units are assumed for the states: the weekly increments of C_H are
+fitted to log1p(weekly cases) (main.py) and C_H starts at 0.01 (C_H0);
+those are the only links to the data. Rates are per week.
 """
 
 import torch

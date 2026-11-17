@@ -10,8 +10,9 @@ years before Y+1. The episode containing the calendar-year peak of Y is that sea
 
 Reference years come from the raw OpenDengue weekly rows (data/opendengue/Temporal_extract_V1_3.zip),
 not from the calendar-year windows, which drop years with < 100 cases -- the quiet years a
-channel needs. Series are built as in extract_opendengue (admin1: all rows of the adm_1_name summed
-per date; admin0: S_res == 'Admin0'), Sunday dates shifted to Monday, week 53 merged into week 52.
+channel needs. Series are built as in extract_opendengue (admin1: the region's own total where it
+reports one, else the sum of its district rows -- load_weekly_data drops district rows under a
+region total; admin0: S_res == 'Admin0'), Sunday dates shifted to Monday, week 53 merged into week 52.
 A reference year needs at least MIN_WEEKS observed weeks.
 
 Writes results/analysis/endemic_channel/channel.csv and results/figures/endemic_channel/calendar_years.png.

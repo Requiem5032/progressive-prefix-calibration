@@ -39,7 +39,7 @@ M3_CLIMATE_LEARNABLE_PARAMS = M3_CLIMATE_LEARNABLE_ICS + M3_CLIMATE_LEARNABLE_RA
 # Literature starting values of the climate parameters (falls
 # back to the uniform exp(0)=1.0 default for any name not listed here).
 # a_Lambda/r_Lambda start at their former fixed value (0.01), not 1.0 --
-# 1.0 would put a*d^2 straight past the ~88 float32 underflow threshold at
+# 1.0 would put a*d^2 straight past ~104, where float32 exp(-x) underflows to 0, at
 # cooler locations (e.g. Antioquia-like ~11.3C vs T_Lambda_max=27 gives
 # d^2~246, so a=1.0 gives a*d^2~246, already dead on arrival). Starting at
 # the value that was safe as a fixed constant keeps the same numerical

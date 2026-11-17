@@ -1,7 +1,7 @@
 """GRU forecaster, size-comparison variant: same architecture as
 GRUForecaster (model.py) but with hidden_dim reduced from 64 to 24 --
-~5,894/5,919 params (14/15 output_dim), landing almost exactly at
-cnn's own size (5,806/5,839) for a matched-parameter-budget comparison
+5,894 / 5,969 weights (14 / 17 outputs), close to the CNN's 5,870 / 5,969
+(with the LayerNorm main.py adds) for a matched-parameter-budget comparison
 across architectures, not just a smaller-vs-larger GRU comparison.
 
 Companion to model_large.py's pre-rightsizing CNN comparison, added at

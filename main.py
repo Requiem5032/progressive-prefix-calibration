@@ -11,7 +11,8 @@ Methods, selected with --method:
   cnn / gru / transformer / fnn
     A from-scratch forecaster maps the observed prefix to the parameter vector;
     AdamW backpropagates through the ODE solver into the network weights. All four
-    share a budget of 5,500-6,000 weights: cnn 5,806 (src/mlcore/cnn/model.py),
+    share a budget of 5,500-6,000 weights: cnn 5,870 (src/mlcore/cnn/model.py plus the
+    LayerNorm that _build_forecaster adds),
     gru 5,894 (src/mlcore/gru/model_small.py), transformer 5,882
     (src/mlcore/transformer/model_small.py), fnn 5,534 (78-week input, hidden 40).
 
@@ -79,7 +80,7 @@ _THETA_INIT_VALUES_CLIMATE = torch.tensor(
 METHODS = ["cnn", "gru", "transformer", "fnn"]
 # Matched budget of ~5.9k weights per network.
 _FORECASTER_CLASSES = {
-    "cnn": CNNForecaster,                          # 5,806 weights
+    "cnn": CNNForecaster,                          # 5,870 weights with the LayerNorm _build_forecaster adds
     "gru": GRUForecasterSmall,                     # 5,894 (hidden_dim=24) -- see gru/model_small.py
     "transformer": TransformerForecasterSmall,     # 5,882 (d_model=18/nhead=2/dff=36) -- see transformer/model_small.py
     # Padded input FNN_MAX_LEN (the longest window) instead of 52 and hidden 40 instead of 48
