@@ -260,6 +260,15 @@ def report(runs):
     out += ["", "## Cost (per window, all four prefixes together)", "",
             "| Method | Evals plain (M) | Evals climate (M) | Time plain (h) | Time climate (h) | Run plain (h) | Run climate (h) |",
             "|---|---|---|---|---|---|---|"]
+    def window_seconds(m, c, w):
+        """Wall seconds for one window, all four prefixes. A network trains its four prefixes in one
+        batched run, so every prefix records that run's time and prefix 0 holds it. The multistart
+        baseline runs each window x prefix as its own MATLAB job, so its four times are summed."""
+        P = runs[(m, c, w)]["prefixes"]
+        if has_epochs(runs, m, c, [w]):
+            return P[0]["elapsed_seconds_shared"]
+        return sum(p["elapsed_seconds_shared"] for p in P)
+
     for m in METHODS:
         row = []
         for what in ("nfe", "time"):
@@ -271,12 +280,17 @@ def report(runs):
                 for w in ws:
                     p = runs[(m, c, w)]["prefixes"][0]
                     v.append(sum(x for x in p["solver_nfe_hist_shared"] if x is not None) / 1e6 if what == "nfe"
-                             else p["elapsed_seconds_shared"] / 3600)
+                             else window_seconds(m, c, w) / 3600)
                 row.append(f"{np.mean(v):.2f}")
         for c in (False, True):
+            if not has_epochs(runs, m, c, ws):
+                # Multistart: created_utc is when multistart_to_results converted the run, not when it
+                # finished. run_allwindows.m runs the window x prefix jobs one after another, each on
+                # all workers, so start to finish is the sum of their wall times.
+                row.append(f"{sum(window_seconds(m, c, w) for w in ws) / 3600:.1f}")
+                continue
             ends = [np.datetime64(runs[(m, c, w)]["created_utc"][:19]) for w in ws]
-            starts = [e - np.timedelta64(int(runs[(m, c, w)]["prefixes"][0]["elapsed_seconds_shared"]), "s")
-                      for e, w in zip(ends, ws)]
+            starts = [e - np.timedelta64(int(window_seconds(m, c, w)), "s") for e, w in zip(ends, ws)]
             row.append(f"{(max(ends) - min(starts)) / np.timedelta64(1, 'h'):.1f}")
         out.append(f"| {SHORT[m]} | " + " | ".join(row) + " |")
 

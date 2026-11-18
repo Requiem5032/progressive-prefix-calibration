@@ -105,7 +105,7 @@ Best of all ten (method x model) per prefix: CNN: [1, 4, 1, 0]; CNN clim: [1, 1,
 
 | Method | Evals plain (M) | Evals climate (M) | Time plain (h) | Time climate (h) | Run plain (h) | Run climate (h) |
 |---|---|---|---|---|---|---|
-| MS | -- | -- | 0.13 | 0.33 | 0.3 | 0.8 |
+| MS | -- | -- | 0.48 | 1.33 | 9.5 | 26.5 |
 | CNN | 0.24 | 0.51 | 0.07 | 0.22 | 0.4 | 1.4 |
 | GRU | 1.17 | 0.97 | 0.31 | 0.45 | 2.1 | 2.4 |
 | Transformer | 0.30 | 0.41 | 0.09 | 0.19 | 0.5 | 1.0 |
