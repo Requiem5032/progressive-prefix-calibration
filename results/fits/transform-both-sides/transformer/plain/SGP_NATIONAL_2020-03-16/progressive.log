@@ -1,0 +1,13 @@
+Location: SGP/NATIONAL  window=2020-03-16 to 2021-01-18  scale=admin0  (transformer Model 3, 14 params)
+  44 weeks, 31753 cases, prior=116.3
+
+=== 2020-03-16 — prefixes [22, 29, 37, 44] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      22     0.0055     0.5522
+      29     0.0049     0.1240
+      37     0.0089     0.0217
+      44     0.0182     0.0193
+
+Done. results/fits/transform-both-sides/transformer/plain/SGP_NATIONAL_2020-03-16/

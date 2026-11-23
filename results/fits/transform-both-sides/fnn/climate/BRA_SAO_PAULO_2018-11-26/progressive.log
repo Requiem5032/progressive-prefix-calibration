@@ -1,0 +1,13 @@
+Location: BRA/SAO PAULO  window=2018-11-26 to 2019-08-26  scale=admin1  (fnn Model 3 + climate, 17 params)
+  40 weeks, 431802 cases, prior=4129.9, T=22.9C, R=2.2mm
+
+=== 2018-11-26 — prefixes [20, 27, 33, 40] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      20     0.0441     2.1123
+      27     0.0460     2.3078
+      33     0.0394     0.0633
+      40     0.0340     0.0340
+
+Done. results/fits/transform-both-sides/fnn/climate/BRA_SAO_PAULO_2018-11-26/

@@ -1,0 +1,13 @@
+Location: ARG/NATIONAL  window=2023-01-16 to 2023-08-14  scale=admin0  (gru Model 3 + climate, 17 params)
+  31 weeks, 121415 cases, prior=61.9, T=16.2C, R=1.1mm
+
+=== 2023-01-16 — prefixes [16, 21, 26, 31] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      16     0.3612     4.6288
+      21     0.3822     3.5461
+      26     0.6789     2.8584
+      31     2.3289     2.3289
+
+Done. results/fits/transform-both-sides/gru/climate/ARG_NATIONAL_2023-01-16/

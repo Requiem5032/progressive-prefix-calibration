@@ -1,0 +1,13 @@
+Location: BRA/SAO PAULO  window=2018-11-26 to 2019-08-26  scale=admin1  (cnn Model 3, 14 params)
+  40 weeks, 431802 cases, prior=4129.9
+
+=== 2018-11-26 — prefixes [20, 27, 33, 40] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      20     0.0440     2.1995
+      27     0.0461     2.3535
+      33     0.0390     0.0661
+      40     0.0367     0.0367
+
+Done. results/fits/transform-both-sides/cnn/plain/BRA_SAO_PAULO_2018-11-26/

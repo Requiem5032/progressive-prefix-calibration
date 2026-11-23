@@ -1,0 +1,13 @@
+Location: MYS/NATIONAL  window=2019-10-21 to 2020-04-13  scale=admin0  (gru Model 3, 14 params)
+  26 weeks, 61062 cases, prior=1617.0
+
+=== 2019-10-21 — prefixes [13, 17, 22, 26] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      13     0.0037     0.1969
+      17     0.0048     0.0928
+      22     0.0054     0.0429
+      26     0.0102     0.0102
+
+Done. results/fits/transform-both-sides/gru/plain/MYS_NATIONAL_2019-10-21/

@@ -1,0 +1,13 @@
+Location: NIC/MANAGUA  window=2022-04-11 to 2022-11-07  scale=admin1  (transformer Model 3 + climate, 17 params)
+  31 weeks, 15349 cases, prior=158.1, T=27.1C, R=9.3mm
+
+=== 2022-04-11 — prefixes [16, 21, 26, 31] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      16     0.0081     0.3762
+      21     0.0087     0.0404
+      26     0.0132     0.0374
+      31     0.0292     0.0292
+
+Done. results/fits/transform-both-sides/transformer/climate/NIC_MANAGUA_2022-04-11/

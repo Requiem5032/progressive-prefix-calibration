@@ -1,0 +1,14 @@
+Location: HND/NATIONAL  window=2024-01-29 to 2024-12-23  scale=admin0  (transformer Model 3 + climate, 17 params)
+  48 weeks, 174269 cases, prior=485.7, T=22.7C, R=5.0mm
+
+=== 2024-01-29 — prefixes [24, 32, 40, 48] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      24     0.0246     2.5448
+      32     0.0250     1.4200
+      40     0.0223     0.0323
+      48     0.0207     0.0213
+2026/11/19 15:04:35 INFO mlflow.tracking.fluent: Experiment with name 'transformer_epiwindow_manual_m3_climate_10locations_2epidemics_transform_both_sides' does not exist. Creating a new experiment.
+
+Done. results/fits/transform-both-sides/transformer/climate/HND_NATIONAL_2024-01-29/

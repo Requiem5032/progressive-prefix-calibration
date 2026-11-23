@@ -1,0 +1,13 @@
+Location: NIC/MANAGUA  window=2019-02-04 to 2020-06-01  scale=admin1  (gru Model 3 + climate, 17 params)
+  70 weeks, 57837 cases, prior=156.8, T=28.6C, R=3.6mm
+
+=== 2019-02-04 — prefixes [35, 47, 58, 70] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      35     0.0907     7.5730
+      47     0.1338     0.1585
+      58     0.1187     0.1125
+      70     0.1121     0.1121
+
+Done. results/fits/transform-both-sides/gru/climate/NIC_MANAGUA_2019-02-04/

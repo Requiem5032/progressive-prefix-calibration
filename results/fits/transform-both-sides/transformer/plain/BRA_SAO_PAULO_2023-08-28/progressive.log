@@ -1,0 +1,13 @@
+Location: BRA/SAO PAULO  window=2023-08-28 to 2024-10-21  scale=admin1  (transformer Model 3, 14 params)
+  61 weeks, 2153704 cases, prior=3989.0
+
+=== 2023-08-28 — prefixes [30, 41, 51, 61] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      30     0.1259    13.8472
+      41     0.1708     3.4176
+      51     0.1310     0.2468
+      61     0.1036     0.1038
+
+Done. results/fits/transform-both-sides/transformer/plain/BRA_SAO_PAULO_2023-08-28/

@@ -1,0 +1,13 @@
+Location: PER/PIURA  window=2022-11-28 to 2023-12-25  scale=admin1  (fnn Model 3, 14 params)
+  57 weeks, 79495 cases, prior=39.4
+
+=== 2022-11-28 — prefixes [28, 38, 48, 57] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      28     0.0806     6.0279
+      38     0.0746     0.4631
+      48     0.0605     0.0577
+      57     0.0569     0.0569
+
+Done. results/fits/transform-both-sides/fnn/plain/PER_PIURA_2022-11-28/

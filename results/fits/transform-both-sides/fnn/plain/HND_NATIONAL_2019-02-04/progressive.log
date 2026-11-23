@@ -1,0 +1,13 @@
+Location: HND/NATIONAL  window=2019-02-04 to 2020-04-06  scale=admin0  (fnn Model 3, 14 params)
+  62 weeks, 141540 cases, prior=441.6
+
+=== 2019-02-04 — prefixes [31, 41, 52, 62] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      31     0.0847     1.7435
+      41     0.0852     0.0952
+      52     0.0717     0.1033
+      62     0.0915     0.0915
+
+Done. results/fits/transform-both-sides/fnn/plain/HND_NATIONAL_2019-02-04/

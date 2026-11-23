@@ -1,0 +1,13 @@
+Location: LAO/NATIONAL  window=2018-12-17 to 2019-12-30  scale=admin0  (cnn Model 3 + climate, 17 params)
+  55 weeks, 39231 cases, prior=108.4, T=25.9C, R=6.2mm
+
+=== 2018-12-17 — prefixes [28, 37, 46, 55] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      28     0.0575     5.4638
+      37     0.0730     1.2193
+      46     0.0808     0.2562
+      55     0.0834     0.0834
+
+Done. results/fits/transform-both-sides/cnn/climate/LAO_NATIONAL_2018-12-17/

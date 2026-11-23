@@ -1,0 +1,13 @@
+Location: HND/NATIONAL  window=2019-02-04 to 2020-04-06  scale=admin0  (transformer Model 3 + climate, 17 params)
+  62 weeks, 141540 cases, prior=441.6, T=22.6C, R=2.8mm
+
+=== 2019-02-04 — prefixes [31, 41, 52, 62] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      31     0.0847     1.9103
+      41     0.0853     0.0928
+      52     0.0721     0.1004
+      62     0.0922     0.0924
+
+Done. results/fits/transform-both-sides/transformer/climate/HND_NATIONAL_2019-02-04/

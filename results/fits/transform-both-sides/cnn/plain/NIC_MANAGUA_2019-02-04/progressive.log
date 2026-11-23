@@ -1,0 +1,13 @@
+Location: NIC/MANAGUA  window=2019-02-04 to 2020-06-01  scale=admin1  (cnn Model 3, 14 params)
+  70 weeks, 57837 cases, prior=156.8
+
+=== 2019-02-04 — prefixes [35, 47, 58, 70] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      35     0.0895    10.9323
+      47     0.1337     0.1716
+      58     0.1204     0.1442
+      70     0.1121     0.1121
+
+Done. results/fits/transform-both-sides/cnn/plain/NIC_MANAGUA_2019-02-04/

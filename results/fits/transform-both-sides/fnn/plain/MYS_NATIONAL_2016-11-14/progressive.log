@@ -1,0 +1,13 @@
+Location: MYS/NATIONAL  window=2016-11-14 to 2017-10-16  scale=admin0  (fnn Model 3, 14 params)
+  49 weeks, 80568 cases, prior=831.9
+
+=== 2016-11-14 — prefixes [24, 33, 41, 49] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      24     0.0052     0.0691
+      33     0.0073     0.1224
+      41     0.0406     0.0691
+      49     0.0584     0.0584
+
+Done. results/fits/transform-both-sides/fnn/plain/MYS_NATIONAL_2016-11-14/

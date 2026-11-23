@@ -1,0 +1,14 @@
+Location: HND/NATIONAL  window=2024-01-29 to 2024-12-23  scale=admin0  (gru Model 3, 14 params)
+  48 weeks, 174269 cases, prior=485.7
+
+=== 2024-01-29 — prefixes [24, 32, 40, 48] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      24     0.0242     2.3217
+      32     0.0248     1.2354
+      40     0.0221     0.0225
+      48     0.0205     0.0205
+2026/11/19 01:16:37 INFO mlflow.tracking.fluent: Experiment with name 'gru_epiwindow_manual_m3_10locations_2epidemics_transform_both_sides' does not exist. Creating a new experiment.
+
+Done. results/fits/transform-both-sides/gru/plain/HND_NATIONAL_2024-01-29/

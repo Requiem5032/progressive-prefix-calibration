@@ -1,0 +1,13 @@
+Location: LAO/NATIONAL  window=2017-04-17 to 2017-11-20  scale=admin0  (fnn Model 3, 14 params)
+  32 weeks, 10226 cases, prior=90.9
+
+=== 2017-04-17 — prefixes [16, 21, 27, 32] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      16     0.0171     0.3072
+      21     0.0145     0.2678
+      27     0.0130     0.0359
+      32     0.0244     0.0244
+
+Done. results/fits/transform-both-sides/fnn/plain/LAO_NATIONAL_2017-04-17/

@@ -1,0 +1,13 @@
+Location: COL/VALLE  window=2019-07-08 to 2020-09-28  scale=admin1  (gru Model 3 + climate, 17 params)
+  65 weeks, 31862 cases, prior=148.3, T=19.2C, R=6.8mm
+
+=== 2019-07-08 — prefixes [32, 43, 54, 65] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      32     0.0106     3.3569
+      43     0.0413     0.3629
+      54     0.0246     0.0642
+      65     0.0201     0.0201
+
+Done. results/fits/transform-both-sides/gru/climate/COL_VALLE_2019-07-08/

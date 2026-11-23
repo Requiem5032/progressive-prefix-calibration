@@ -1,0 +1,13 @@
+Location: MEX/SAN LUIS POTOSI  window=2020-03-30 to 2021-02-08  scale=admin1  (fnn Model 3 + climate, 17 params)
+  45 weeks, 6571 cases, prior=5.2, T=18.0C, R=2.4mm
+
+=== 2020-03-30 — prefixes [22, 30, 38, 45] ===
+  target = log1p(weekly cases); MSE in that space; loss = transform-both-sides
+  Prefix  Train MSE   Full MSE
+------------------------------
+      22     0.0225     2.2186
+      30     0.0290     4.1740
+      38     0.0575     0.1668
+      45     0.1085     0.1085
+
+Done. results/fits/transform-both-sides/fnn/climate/MEX_SAN_LUIS_POTOSI_2020-03-30/
