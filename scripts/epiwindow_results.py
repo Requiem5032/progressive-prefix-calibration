@@ -1,6 +1,6 @@
 """Numbers and figures for the epidemic-window experiment.
 
-Reads results/fits/{method}/{plain,climate}/*/results.json
+Reads results/fits/transform-the-response/{method}/{plain,climate}/*/results.json
 (5 methods x 2 model variants x 20 epidemic windows x 4 prefixes = 800 fits; hand-set windows,
 log1p(cases) target, exp network output, climatology weather after the prefix). Every number comes
 from the evaluation integration saved in results.json (pred, full_mse); no fit is rerun.
@@ -11,13 +11,14 @@ Errors (mean squared error on y = log(1 + cases)):
   remaining -- weeks t+1..T, the weeks the fit never saw (none at the whole window)
   window    -- weeks 1..T (full_mse)
 
-Writes results/analysis/epiwindow/report.md, window_errors.csv and summary.csv (see write_csvs)
+Writes results/analysis/epiwindow/transform-the-response/report.md, window_errors.csv and summary.csv (see write_csvs)
 and, with --figures, PNGs to
 results/figures/{window_fits,error_distribution,climate_vs_plain,error_vs_cost,motivating_example}/all_methods*.
 
-Run from the repository root:  python -m scripts.epiwindow_results [--figures]
+Run from the repository root:  python -m scripts.epiwindow_results [--figures] [--loss transform-both-sides]
 """
 import argparse
+import sys
 import glob
 import json
 import math
@@ -29,7 +30,19 @@ import numpy as np
 from scipy.stats import spearmanr
 
 RESULTS = "results"
-OUT = os.path.join(RESULTS, "analysis", "epiwindow")
+# Which loss's fits to report (main.LOSSES; set by --loss): reads results/fits/{LOSS}/ and writes
+# results/analysis/epiwindow/{LOSS}/; transform-both-sides figures go under
+# results/figures/{family}/transform-both-sides/ so they do not overwrite the paper's.
+LOSSES = ("transform-the-response", "transform-both-sides")
+LOSS = LOSSES[0]
+OUT = os.path.join(RESULTS, "analysis", "epiwindow", LOSS)
+
+
+def set_loss(loss):
+    global LOSS, OUT
+    if loss not in LOSSES:
+        raise ValueError(f"unknown loss {loss!r}; expected one of {LOSSES}")
+    LOSS, OUT = loss, os.path.join(RESULTS, "analysis", "epiwindow", loss)
 # The five methods of the paper: the multistart least-squares baseline and the four
 # networks. BASE is the non-network baseline, so METHODS[1:] is "the networks" throughout.
 METHODS = ["multistart", "cnn", "gru", "transformer", "fnn"]
@@ -67,7 +80,7 @@ def perm_spearman(x, y, n=10000, seed=0):
 
 
 def results_dir(method, climate):
-    return os.path.join(RESULTS, "fits", method, "climate" if climate else "plain")
+    return os.path.join(RESULTS, "fits", LOSS, method, "climate" if climate else "plain")
 
 
 def label(j):
@@ -363,9 +376,15 @@ def report(runs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--figures", action="store_true")
+    ap.add_argument("--loss", choices=LOSSES, default=LOSSES[0],
+                    help="whose fits to report (default transform-the-response, the paper's)")
     args = ap.parse_args()
+    set_loss(args.loss)
     runs = load_all()
-    assert len(runs) == 200, len(runs)
+    if len(runs) != 200:  # the report compares every network with the multistart baseline
+        have = {m: sum(1 for (mm, _, _) in runs if mm == m) for m in METHODS}
+        sys.exit(f"results/fits/{LOSS}/ holds {len(runs)} of the 200 results.json the report needs "
+                 f"(20 windows x plain/climate x {', '.join(METHODS)}); found {have}")
     os.makedirs(OUT, exist_ok=True)
     text = report(runs)
     with open(os.path.join(OUT, "report.md"), "w") as fh:
@@ -400,7 +419,10 @@ def figures(runs):
     suffix = ""
 
     def save(fig, rel):
-        """Draw to results/figures/{rel}."""
+        """Draw to results/figures/{rel}; for a non-default loss, results/figures/{family}/{LOSS}/{rest}."""
+        if LOSS != LOSSES[0]:
+            family, _, rest = rel.partition("/")
+            rel = f"{family}/{LOSS}/{rest}"
         if suffix:
             stem, ext = os.path.splitext(rel)
             rel = stem + suffix + ext
@@ -567,7 +589,7 @@ def figures(runs):
 
 
 def write_csvs(runs):
-    """Two CSVs in results/analysis/epiwindow/:
+    """Two CSVs in results/analysis/epiwindow/transform-the-response/:
 
     window_errors.csv  one row per model, method, prefix and window: the observed, remaining and
                        window error of that fit.

@@ -4,8 +4,8 @@
     python -m scripts.export_for_matlab --model climate --bounds lizarralde \
         --widen 1 --widen-band 100 --seed 42 --starts 100 \
         --iso MYS --window 2016-11-14 --scale admin0 \
-        --ref-json results/analysis/python_vs_matlab/ms_python_climate.json \
-        --out results/analysis/python_vs_matlab/bench_climate.mat
+        --ref-json results/analysis/python_vs_matlab/transform-the-response/ms_python_climate.json \
+        --out results/analysis/python_vs_matlab/transform-the-response/bench_climate.mat
 
 Writes a .mat that matlab/bench_solver.m and matlab/bench_multistart.m load. The box and
 the LHS design are built by scripts/multistart_lhs.py's own functions with the same seed,
@@ -40,6 +40,11 @@ p.add_argument("--window", default=None)
 p.add_argument("--scale", default=None)
 p.add_argument("--ref-json", default=None, help="multistart_lhs output whose best theta is a test point")
 p.add_argument("--out", default=None)
+p.add_argument("--loss", choices=M.LOSSES, default=M.DEFAULT_LOSS,
+               help="stored in the .mat; bench_multistart.m fits in that loss (main.py --loss)")
+p.add_argument("--ic-hi", type=float, default=None,
+               help="upper box edge = start * IC_HI for the parameters with neither a published interval nor\n"
+                    "the climate band (the 7 ICs, and Lambda in the plain model); default: symmetric band")
 a = p.parse_args()
 
 iso, admin1, window, scale = M.TEST_WINDOW
@@ -51,6 +56,10 @@ init = np.asarray(M._THETA_INIT_VALUES_CLIMATE if climate else M._THETA_INIT_VAL
 
 n_src = 0  # kept for the .mat field below; the box is the published-interval one
 lo, hi = MS.bounds_lizarralde(names, init, a.widen, a.widen_band, a.climate_band)
+if a.ic_hi is not None:  # widen only the upper edge of the scale-free band
+    for i, n in enumerate(names):
+        if n not in MS.LIZARRALDE_BOUNDS and n not in MS.CLIMATE_FREE_RATES:
+            hi[i] = init[i] * a.ic_hi
 zlo, zhi = np.log(lo), np.log(hi)
 
 # Identical LHS construction to multistart_lhs.main(), so start k is start k on both sides.
@@ -89,6 +98,7 @@ d = {
     "inc_best": inc_best.astype(float) if inc_best is not None else np.zeros(0),
     "theta_test": np.array(rows, dtype=float), "test_labels": np.array(labels, dtype=object),
     "window": np.array([iso, admin1, window], dtype=object),
+    "loss": a.loss, "ic_hi": float(a.ic_hi) if a.ic_hi is not None else np.zeros(0),
 }
 if climate:  # what the Python integrator actually sees: float32 weather
     d["temp"] = MS._CTX["temp"].numpy().astype(float)
@@ -101,7 +111,8 @@ os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
 savemat(out, d)
 print(f"wrote {out}")
 print(f"  {a.model}: window {iso}/{admin1}/{window}  T={T}  t={t}  {len(names)} params")
-print(f"  {a.starts} starts, seed {a.seed}, bounds {a.bounds} (widen {a.widen:g}, band x{a.widen_band:g})")
+print(f"  {a.starts} starts, seed {a.seed}, bounds {a.bounds} (widen {a.widen:g}, band x{a.widen_band:g}"
+      + (f", IC upper edge start x {a.ic_hi:g}" if a.ic_hi is not None else "") + f"), loss {a.loss}")
 print(f"  theta_ref MSE (python) {np.mean((inc_ref - y) ** 2):.6f}"
       + (f"; python best MSE {np.mean((inc_best - y) ** 2):.6f}" if inc_best is not None else ""))
 print(f"  {len(rows)} solver test points")

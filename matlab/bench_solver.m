@@ -4,8 +4,8 @@ function bench_solver(datafile, outfile, nrep)
 % incidence, the RHS-evaluation count and the median wall time of nrep repeats.
 % Run single-threaded (matlab -singleCompThread) so it matches the Python side, which
 % runs with torch.set_num_threads(1).
-%   bench_solver('../results/analysis/python_vs_matlab/bench_plain.mat', ...
-%                '../results/analysis/python_vs_matlab/solver_matlab_plain.mat')
+%   bench_solver('../results/analysis/python_vs_matlab/transform-the-response/bench_plain.mat', ...
+%                '../results/analysis/python_vs_matlab/transform-the-response/solver_matlab_plain.mat')
 if nargin < 3, nrep = 3; end
 D = load(datafile);
 model = strtrim(D.model);

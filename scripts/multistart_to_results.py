@@ -1,8 +1,8 @@
 """Re-express the multistart sweeps as results.json files, one per window per model.
 
 The multistart driver writes one JSON per (window, prefix) holding every start's theta and
-MSE (results/analysis/multistart/pubrates_allwindows{,_climate}/). The results reader expects a
-different shape: results/fits/{method}/{plain,climate}/{window}/results.json, four prefixes
+MSE (results/analysis/multistart/transform-the-response/pubrates_allwindows{,_climate}/). The results reader expects a
+different shape: results/fits/transform-the-response/{method}/{plain,climate}/{window}/results.json, four prefixes
 in one file, each carrying the evaluation series `pred` so any error can be recomputed
 without refitting (see scripts/epiwindow_results.py). This script converts the first
 into the second so multistart sits beside the four networks under the same
@@ -25,9 +25,9 @@ the weeks after t, which the fit is not allowed to see.
 
 Two sources, the same output shape (--source):
 
-- `python`  the scipy sweep in results/analysis/multistart/pubrates_allwindows{,_climate}/.
+- `python`  the scipy sweep in results/analysis/multistart/transform-the-response/pubrates_allwindows{,_climate}/.
 - `matlab`  MATLAB lsqcurvefit (matlab/run_allwindows.m) in
-            results/analysis/python_vs_matlab/allwindows_rtol1e-8_central/, one
+            results/analysis/python_vs_matlab/transform-the-response/allwindows_rtol1e-8_central/, one
             ms_*.mat per window x prefix x model, with the box and t/T read back from the
             exporter's bench_*.mat. The MATLAB run is the baseline of record for the paper
 ; the Python sweep is its cross-check. `pred`, `cal_mse` and
@@ -40,6 +40,12 @@ Two sources, the same output shape (--source):
 
 Run from the repository root:  python -m scripts.multistart_to_results [--model plain|climate|both]
                    python -m scripts.multistart_to_results --source matlab [--partial]
+                   python -m scripts.multistart_to_results --source matlab --loss transform-both-sides
+
+--loss transform-both-sides (2026-11-20, MATLAB only): reads
+results/analysis/python_vs_matlab/transform-both-sides/allwindows{,_rtol1e-8_central}/ and writes
+results/fits/transform-both-sides/multistart/. As in main.py, `pred` is in log1p space
+(main._in_target_space of the forward solve) and the ODE output itself is stored as `pred_ode_output`.
 """
 import argparse
 import datetime as dt
@@ -54,16 +60,20 @@ from scipy.io import loadmat
 
 import main as M
 from scripts import multistart_lhs as MS
-from scripts.export_matlab_allwindows import OUT as BENCH_DIR
+from scripts.export_matlab_allwindows import OUT as BENCH_DIR, out_dir as bench_dir
 
-SRC = {"plain": "results/analysis/multistart/pubrates_allwindows",
-       "climate": "results/analysis/multistart/pubrates_allwindows_climate"}
+SRC = {"plain": "results/analysis/multistart/transform-the-response/pubrates_allwindows",
+       "climate": "results/analysis/multistart/transform-the-response/pubrates_allwindows_climate"}
 TIERS = [("f050", 0.5), ("f067", 2 / 3), ("f083", 5 / 6), ("full", 1.0)]
-OUT_ROOT = os.path.join("results", "fits", "multistart")
+OUT_ROOT = os.path.join("results", "fits", "transform-the-response", "multistart")
 # matlab/run_allwindows.m with ode45 RelTol 1e-8 and central differences: the
 # configuration that fits the climate-forced model.
-MATLAB_MS_DIR = "results/analysis/python_vs_matlab/allwindows_rtol1e-8_central"
+MATLAB_MS_DIR = "results/analysis/python_vs_matlab/transform-the-response/allwindows_rtol1e-8_central"
 MATLAB_SEED = 42        # scripts/export_matlab_allwindows.py --seed 42
+
+
+def matlab_ms_dir(loss=M.DEFAULT_LOSS):
+    return f"results/analysis/python_vs_matlab/{loss}/allwindows_rtol1e-8_central"
 QUANTILES = [0, 0.01, 0.05, 0.25, 0.5, 0.75, 1.0]
 
 
@@ -133,19 +143,19 @@ def prefix_record(d, frac, model, key):
     }
 
 
-def collect_matlab(model, ms_dir):
+def collect_matlab(model, ms_dir, bench=BENCH_DIR):
     """{(iso, admin1, window): {tier: (ms_path, bench_path, scale)}}, runs that exist."""
     out = {}
     for iso, admin1, window, scale in M.LOCATIONS_EPIDEMIC_WINDOWS:
         for tag, _ in TIERS:
             stem = f"{model}_{iso}_{admin1.replace(' ', '-')}_{window}_{tag}"
-            ms, bench = f"{ms_dir}/ms_{stem}.mat", f"{BENCH_DIR}/bench_{stem}.mat"
-            if os.path.exists(ms) and os.path.exists(bench):
-                out.setdefault((iso, admin1, window), {})[tag] = (ms, bench, scale)
+            ms, bp = f"{ms_dir}/ms_{stem}.mat", f"{bench}/bench_{stem}.mat"
+            if os.path.exists(ms) and os.path.exists(bp):
+                out.setdefault((iso, admin1, window), {})[tag] = (ms, bp, scale)
     return out
 
 
-def prefix_record_matlab(paths, frac, model, key):
+def prefix_record_matlab(paths, frac, model, key, loss=M.DEFAULT_LOSS):
     """One prefix entry from a MATLAB run, in the same shape as prefix_record()."""
     ms_path, bench_path, scale = paths
     iso, admin1, window = key
@@ -154,6 +164,8 @@ def prefix_record_matlab(paths, frac, model, key):
     t, T, y = MS._CTX["t"], MS._CTX["T"], MS._CTX["y"]
     assert (int(D["t"]), int(D["T"])) == (t, T), (key, frac, D["t"], t, D["T"], T)
     assert [str(s) for s in np.atleast_1d(D["names"])] == MS._CTX["names"], (key, "parameter order")
+    ms_loss = str(ML["loss"]) if "loss" in ML else M.DEFAULT_LOSS
+    assert ms_loss == loss, (ms_path, ms_loss, loss)
 
     m = np.atleast_1d(ML["mse_prefix"]).astype(float)   # weeks 1..t: what the search minimizes
     mw = np.atleast_1d(ML["mse"]).astype(float)         # whole window: reporting only
@@ -167,9 +179,11 @@ def prefix_record_matlab(paths, frac, model, key):
     k = int(np.nanargmin(np.where(ok, m, np.inf)))      # best start by PREFIX MSE, no leakage
     theta = np.asarray(ML["thetas"], dtype=float)[k]
     with torch.no_grad():
-        pred = np.asarray(MS._pred_inc(torch.as_tensor(theta, dtype=torch.float32)).numpy(), dtype=float)
+        inc = MS._pred_inc(torch.as_tensor(theta, dtype=torch.float32))
+        pred = np.asarray(M._in_target_space(inc, loss).numpy(), dtype=float)
+        inc = np.asarray(inc.numpy(), dtype=float)
     mok = m[ok]
-    return {
+    rec = {
         "prefix": t,
         "cal_mse": float(np.mean((pred[:t] - y[:t]) ** 2)),
         "full_mse": float(np.mean((pred - y) ** 2)),
@@ -219,6 +233,9 @@ def prefix_record_matlab(paths, frac, model, key):
             "source_mat": os.path.relpath(ms_path),
         },
     }
+    if loss != M.DEFAULT_LOSS:
+        rec["pred_ode_output"] = inc.tolist()
+    return rec
 
 
 def _meta_python(any_d, climate):
@@ -252,6 +269,7 @@ def _meta_matlab(paths, climate):
         "box": {
             "mode": "lizarralde",            # export_matlab_allwindows.py: --bounds lizarralde
             "widen": 1.0, "widen_band": 100.0,
+            "ic_hi": float(D["ic_hi"]) if "ic_hi" in D and np.size(D["ic_hi"]) else None,
             "scale_band": MS.SCALE_BAND,
             "climate_band": MS.CLIMATE_BAND if climate else None,
             "lo": np.exp(np.atleast_1d(D["zlo"]).astype(float)).tolist(),
@@ -263,10 +281,11 @@ def _meta_matlab(paths, climate):
 
 
 def convert(model, source="python", ms_dir=MATLAB_MS_DIR, out_root=OUT_ROOT,
-            partial=False, verbose=True):
+            partial=False, verbose=True, loss=M.DEFAULT_LOSS):
     climate = model == "climate"
     names = list(M.M3_CLIMATE_LEARNABLE_PARAMS if climate else M.M3_LEARNABLE_PARAMS)
-    groups = collect(model) if source == "python" else collect_matlab(model, ms_dir)
+    assert source == "matlab" or loss == M.DEFAULT_LOSS, "transform-both-sides exists only for --source matlab"
+    groups = collect(model) if source == "python" else collect_matlab(model, ms_dir, bench_dir(loss))
     out_dir = os.path.join(out_root, model)
     n = 0
     for key, by_tier in sorted(groups.items()):
@@ -283,7 +302,7 @@ def convert(model, source="python", ms_dir=MATLAB_MS_DIR, out_root=OUT_ROOT,
             prefixes = [prefix_record(by_tier[tag], frac, model, key) for tag, frac in tiers]
         else:
             meta = _meta_matlab(by_tier[tiers[-1][0]], climate)
-            prefixes = [prefix_record_matlab(by_tier[tag], frac, model, key) for tag, frac in tiers]
+            prefixes = [prefix_record_matlab(by_tier[tag], frac, model, key, loss) for tag, frac in tiers]
         d0 = M.load_window(iso, admin1, window, climate=climate, scale=meta["scale"])
         slug = f"{iso}_{admin1.replace(' ', '_')}_{window}"
         j = {
@@ -318,6 +337,7 @@ def convert(model, source="python", ms_dir=MATLAB_MS_DIR, out_root=OUT_ROOT,
         }
         if source == "matlab":   # which run these numbers came from
             j["source"] = "matlab"
+            j["loss"] = loss
             j["cpu_model"] = M._cpu_model()
             j["git"] = M._git_state()
         os.makedirs(os.path.join(out_dir, slug), exist_ok=True)
@@ -335,15 +355,19 @@ def main():
     ap.add_argument("--model", choices=["plain", "climate", "both"], default="both")
     ap.add_argument("--source", choices=["python", "matlab"], default="python",
                     help="which multistart run to express (matlab is the baseline of record)")
-    ap.add_argument("--ms-dir", default=MATLAB_MS_DIR, help="--source matlab: folder of ms_*.mat")
-    ap.add_argument("--out-root", default=OUT_ROOT)
+    ap.add_argument("--loss", choices=M.LOSSES, default=M.DEFAULT_LOSS,
+                    help="--source matlab: which loss's run (sets the default --ms-dir and --out-root)")
+    ap.add_argument("--ms-dir", default=None, help="--source matlab: folder of ms_*.mat")
+    ap.add_argument("--out-root", default=None)
     ap.add_argument("--partial", action="store_true",
                     help="--source matlab: also write windows whose run is unfinished")
     a = ap.parse_args()
+    a.ms_dir = a.ms_dir or matlab_ms_dir(a.loss)
+    a.out_root = a.out_root or os.path.join("results", "fits", a.loss, "multistart")
     for model in (["plain", "climate"] if a.model == "both" else [a.model]):
         print(f"=== {model} ({a.source})")
         n, out = convert(model, source=a.source, ms_dir=a.ms_dir,
-                         out_root=a.out_root, partial=a.partial)
+                         out_root=a.out_root, partial=a.partial, loss=a.loss)
         print(f"wrote {n} results.json under {out}")
 
 

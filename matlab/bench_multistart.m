@@ -4,8 +4,8 @@ function bench_multistart(datafile, outfile, nstarts, lstol, maxnfev, nworkers, 
 % Needs: Optimization Toolbox (lsqcurvefit); Parallel Computing Toolbox if nworkers > 1.
 % The Latin-hypercube starts are imported from Python so both sides run identical points.
 %
-%   bench_multistart('../results/analysis/python_vs_matlab/bench_plain.mat', ...
-%                    '../results/analysis/python_vs_matlab/ms_matlab_plain.mat', 100, 1e-10, 2000, 4)
+%   bench_multistart('../results/analysis/python_vs_matlab/transform-the-response/bench_plain.mat', ...
+%                    '../results/analysis/python_vs_matlab/transform-the-response/ms_matlab_plain.mat', 100, 1e-10, 2000, 4)
 %   (step 1e-4; add a 7th argument [] for MATLAB's default finite-difference step)
 %
 % Matching the Python settings (2026-11-07):
@@ -42,6 +42,16 @@ if nargin < 9 || isempty(fdtype),  fdtype  = 'forward'; end
 
 D  = load(datafile);
 model = strtrim(D.model);
+% loss (2026-11-20), from the exporter's .mat (absent in older files = transform-the-response):
+%   transform-the-response  residual = ODE incidence - y           (y = log1p(cases))
+%   transform-both-sides    residual = log1p(max(incidence, 0)) - y (main.py:_in_target_space)
+loss = 'transform-the-response';
+if isfield(D, 'loss'), loss = strtrim(D.loss); end
+switch loss
+    case 'transform-the-response', tspace = @(p) p;
+    case 'transform-both-sides',   tspace = @(p) log1p(max(p, 0));
+    otherwise, error('unknown loss %s', loss);
+end
 y  = D.y(:);  T = double(D.T);  t = double(D.t);
 zlo = D.zlo(:);  zhi = D.zhi(:);
 npar = numel(zlo);
@@ -96,17 +106,17 @@ end
 mse = nan(nstarts, 1); mse_prefix = nan(nstarts, 1); secs = nan(nstarts, 1);
 nfev = nan(nstarts, 1); iters = nan(nstarts, 1); flag = nan(nstarts, 1);
 thetas = nan(nstarts, npar); errs = strings(nstarts, 1);
-fprintf('\n%s: %d starts, tol %g, MaxIterations %d, MaxFunctionEvaluations %d, %d workers, FD %s step %g, search RelTol %g\n', ...
-        model, nstarts, lstol, maxnfev, opts.MaxFunctionEvaluations, nworkers, fdtype, fdstep, odertol);
+fprintf('\n%s, loss %s: %d starts, tol %g, MaxIterations %d, MaxFunctionEvaluations %d, %d workers, FD %s step %g, search RelTol %g\n', ...
+        model, loss, nstarts, lstol, maxnfev, opts.MaxFunctionEvaluations, nworkers, fdtype, fdstep, odertol);
 tAll = tic;
 parfor (k = 1:nstarts, max(nworkers, 0) * (nworkers > 1))
     tk = tic;
     try
-        model_k = @(z, ~) local_pred(z, searchfun, t);
+        model_k = @(z, ~) tspace(local_pred(z, searchfun, t));
         [z, resnorm, ~, ef, out] = lsqcurvefit(model_k, z0s(k, :)', xdata, ydata, zlo, zhi, opts);
         nfev(k) = out.funcCount; iters(k) = out.iterations; flag(k) = ef;
         thetas(k, :) = exp(z(:))';
-        pred = incfun(exp(z));                   % whole window, project tolerance
+        pred = tspace(incfun(exp(z)));           % whole window, project tolerance, target space
         mse(k) = mean((pred - y).^2);
         mse_prefix(k) = mean((pred(1:t) - y(1:t)).^2);   % = resnorm / t when odertol = 1e-5
     catch ME
@@ -124,7 +134,7 @@ fprintf('median/start   %.2f s   (median funcCount %.0f, iterations %.0f)\n', ..
 fprintf('best MSE       %.6f\n', min(mse, [], 'omitnan'));
 fprintf('median MSE     %.6f\n', median(mse, 'omitnan'));
 save(outfile, 'mse', 'mse_prefix', 'secs', 'nfev', 'iters', 'flag', 'thetas', 'errs', ...
-     'wall', 'nstarts', 'lstol', 'maxnfev', 'nworkers', 'model', 'fdstep', 'odertol', 'fdtype');
+     'wall', 'nstarts', 'lstol', 'maxnfev', 'nworkers', 'model', 'fdstep', 'odertol', 'fdtype', 'loss');
 fprintf('wrote %s\n', outfile);
 end
 

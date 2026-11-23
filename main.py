@@ -5,7 +5,9 @@ Ten locations (five national, five regional) contribute two epidemic windows eac
 20 windows of 26-70 weeks. Each window is calibrated from scratch on its first
 1/2, 2/3, 5/6 and all of its weeks (PREFIX_FRACTIONS); the ODE is integrated over
 the whole window at every prefix, so the weeks after the prefix are a forecast. The
-fit target is log1p(weekly cases).
+fit target is log1p(weekly cases). --loss chooses how the ODE output meets it:
+transform-the-response (default, the paper's fit) compares the output as it is;
+transform-both-sides compares log1p of the output (see LOSSES).
 
 Methods, selected with --method:
   cnn / gru / transformer / fnn
@@ -246,7 +248,7 @@ TEST_LOCATION = ("COL", "ATLANTICO", 2022, "admin1")
 # downstream quantity can be recomputed with one forward integration instead of
 # a refit.
 
-RESULTS_JSON_SCHEMA_VERSION = 9
+RESULTS_JSON_SCHEMA_VERSION = 10  # 10: "loss" field; transform-both-sides runs also store pred_ode_output
 
 
 class _Progress:
@@ -352,34 +354,67 @@ def _save_results_json(save_dir, record):
     os.replace(f"{path}.tmp", path)
 
 
+# The loss (names from Carroll & Ruppert 1988, Transformation and Weighting in Regression):
+#   transform-the-response  MSE(ODE output, log1p(cases)) -- the paper's fit; the output is
+#                           compared as it is, so the comparison sets its scale
+#   transform-both-sides    MSE(log1p(ODE output), log1p(cases)) -- their model (4.5) with
+#                           lambda = 0 and a shift of 1; the output stays on the case scale
+# Both use the same target, log1p(cases), and the same network input, log1p(cases)[:t].
+LOSSES = ("transform-the-response", "transform-both-sides")
+DEFAULT_LOSS = "transform-the-response"
+
 # results/ layout: results.json + progressive.log in
-# results/fits/{method}/{plain|climate}/{window}/, each plot in
-# results/figures/{kind}/{method}/{plain|climate}/{window}.png.
-FITS_ROOT = "results/fits"
+# results/fits/{loss}/{method}/{plain|climate}/{window}/, each plot in
+# results/figures/{kind}/{method}/{plain|climate}/{window}.png for transform-the-response and
+# results/figures/{kind}/transform-both-sides/{method}/{plain|climate}/{window}.png for the other loss.
+FITS_BASE = "results/fits"
+FITS_ROOT = f"{FITS_BASE}/{DEFAULT_LOSS}"
 FIGURES_ROOT = "results/figures"
 
 
-def _default_save_dir(method, climate):
-    return f"{FITS_ROOT}/{method}/{'climate' if climate else 'plain'}"
+def _fits_root(loss):
+    return f"{FITS_BASE}/{loss}"
 
 
-def _experiment_name(save_dir_base, method, climate):
+def _default_save_dir(method, climate, loss=DEFAULT_LOSS):
+    return f"{_fits_root(loss)}/{method}/{'climate' if climate else 'plain'}"
+
+
+def _experiment_name(save_dir_base, method, climate, loss=DEFAULT_LOSS):
     # The default save dir keeps the MLflow experiment name of the folder it
     # replaced, so new runs join the existing history; a --save-dir names its own.
-    if os.path.normpath(save_dir_base) == os.path.normpath(_default_save_dir(method, climate)):
-        return f"{method}_epiwindow_manual_m3{'_climate' if climate else ''}_10locations_2epidemics"
+    if os.path.normpath(save_dir_base) == os.path.normpath(_default_save_dir(method, climate, loss)):
+        name = f"{method}_epiwindow_manual_m3{'_climate' if climate else ''}_10locations_2epidemics"
+        return name if loss == DEFAULT_LOSS else f"{name}_{loss.replace('-', '_')}"
     return os.path.basename(os.path.normpath(save_dir_base))
 
 
-def _figure_path(save_dir, kind):
-    """results/figures/{kind}/{method}/{model}/{window}.png for a window under
-    results/fits; a --save-dir outside it keeps {kind}.png next to results.json."""
-    rel = os.path.relpath(save_dir, FITS_ROOT)
+def _figure_path(save_dir, kind, loss=DEFAULT_LOSS):
+    """results/figures/{kind}/[{loss}/]{method}/{model}/{window}.png for a window under
+    the loss's fits root ({loss}/ only for a non-default loss, so transform-the-response
+    figures keep their paths); a --save-dir outside it keeps {kind}.png next to results.json."""
+    rel = os.path.relpath(save_dir, _fits_root(loss))
     if rel.startswith(".."):
         return f"{save_dir}/{kind}.png"
-    path = f"{FIGURES_ROOT}/{kind}/{rel}.png"
+    sub = "" if loss == DEFAULT_LOSS else f"{loss}/"
+    path = f"{FIGURES_ROOT}/{kind}/{sub}{rel}.png"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     return path
+
+
+def _in_target_space(pred_inc, loss):
+    """The ODE's weekly incidence in the space it is compared with log1p(cases) in.
+
+    transform-the-response: as it is. transform-both-sides: log1p of it, after clamping at 0 --
+    solver error can leave an incidence slightly below 0, and log1p(< -1) is nan. The clamp
+    passes no gradient below 0. This is the one deliberate transform of the prediction inside
+    the loss (CLAUDE.md, black-box rule).
+    """
+    if loss == "transform-both-sides":
+        return torch.log1p(pred_inc.clamp_min(0))
+    if loss != "transform-the-response":
+        raise ValueError(f"unknown loss {loss!r}; expected one of {LOSSES}")
+    return pred_inc
 
 
 # ── Data loading ─────────────────────────────────────────────────
@@ -470,7 +505,7 @@ def prefix_weather(observed, climatology, t):
 
 def fit_epiyear_m3_batched(norm_full, prefixes, *, method, climate, temperature=None, rainfall=None,
                            epochs=1000, lr=0.01, seed=42, progress_path=None,
-                           max_steps=None, cap_patience=5):
+                           max_steps=None, cap_patience=5, loss=DEFAULT_LOSS):
     """Fits for several prefix lengths with ONE batched ODE integration per
     epoch, for every neural forecaster. The integration
     dominates the cost and costs about the same for N=3 as for N=1, so this is
@@ -501,10 +536,14 @@ def fit_epiyear_m3_batched(norm_full, prefixes, *, method, climate, temperature=
     <= 2.5 % training loss while cutting their time up to ~95 %; without a
     cap, stiff fits exhausted memory (~0.45 MB per step for backprop).
 
+    loss: transform-the-response or transform-both-sides (see LOSSES and _in_target_space).
+
     Returns a list of (theta, loss_hist, best_loss, info), one per prefix, in
     order. The loop is shared, so
     info's elapsed time and fallback count are per batch, not per prefix.
     """
+    loss_kind = loss  # `loss` is the per-epoch loss value below
+    _in_target_space(torch.zeros(1), loss_kind)  # reject an unknown loss before any training
     n_pref, T_full = len(prefixes), len(norm_full)  # integrate the whole window, whatever its length
     n_params = N_PARAMS_M3_CLIMATE if climate else N_PARAMS_M3
     units = []  # one dict per prefix: params, current_theta, checkpoint, restore
@@ -591,7 +630,7 @@ def fit_epiyear_m3_batched(norm_full, prefixes, *, method, climate, temperature=
             if rows[i] is None:
                 continue
             pred_inc = torch.diff(rows[i], prepend=torch.zeros(1))
-            loss = crit(pred_inc[:prefixes[i]], targets[i])
+            loss = crit(_in_target_space(pred_inc[:prefixes[i]], loss_kind), targets[i])
             if torch.isfinite(loss):
                 losses[i] = loss
         active = [i for i in live if i in losses]
@@ -650,8 +689,12 @@ def fit_epiyear_m3_batched(norm_full, prefixes, *, method, climate, temperature=
     return out
 
 
-def evaluate_on_year_m3(theta, norm_target, *, climate, temperature=None, rainfall=None):
-    """Compute MSE on the whole window's Model 3 trajectory vs the whole-window target.
+def evaluate_on_year_m3(theta, norm_target, *, climate, temperature=None, rainfall=None, loss=DEFAULT_LOSS):
+    """Compute MSE on the whole window's Model 3 trajectory vs the whole-window target,
+    with the prediction in the loss's target space (_in_target_space).
+
+    Returns (mse, prediction in target space, ODE output as it is); the last two are
+    None when the solve fails or blows up.
 
     Method-agnostic -- theta is already a plain tensor by this point,
     regardless of whether it came from a free parameter or a network's
@@ -674,20 +717,22 @@ def evaluate_on_year_m3(theta, norm_target, *, climate, temperature=None, rainfa
                 pred_cum = integrate_m3_batched(theta.unsqueeze(0), T_full).squeeze(0)
             pred_inc = torch.diff(pred_cum, prepend=torch.zeros(1))
             if not torch.isfinite(pred_inc).all():
-                return float("nan"), None
+                return float("nan"), None, None
+            pred = _in_target_space(pred_inc, loss)
             scale = max(float(target.abs().max()), 1.0)
-            if float(pred_inc.abs().max()) > 100 * scale:
-                return float("nan"), None
-            return nn.MSELoss()(pred_inc[:len(target)], target).item(), pred_inc.numpy()
+            if float(pred.abs().max()) > 100 * scale:
+                return float("nan"), None, None
+            return nn.MSELoss()(pred[:len(target)], target).item(), pred.numpy(), pred_inc.numpy()
         except Exception:
-            return float("nan"), None
+            return float("nan"), None, None
 
 
 def run_calibration(norm_full, prefixes, epochs, lr, seed, *, method="cnn", climate=False,
                      temperature=None, rainfall=None, temperature_clim=None, rainfall_clim=None,
-                     progress_path=None, max_steps=None, cap_patience=5):
+                     progress_path=None, max_steps=None, cap_patience=5, loss=DEFAULT_LOSS):
     """Calibrate on a prefix of norm_full (the fit target, log1p(weekly cases)) and
-    evaluate on the whole window's trajectory, both in the target's space.
+    evaluate on the whole window's trajectory, both in the target's space (for
+    transform-both-sides, `pred` is log1p of the ODE output and `pred_ode_output` the output itself).
     Climate-forced: each prefix is fitted and evaluated with prefix_weather (observed up to
     the prefix, climatology after).
     """
@@ -703,17 +748,18 @@ def run_calibration(norm_full, prefixes, epochs, lr, seed, *, method="cnn", clim
         norm_full, prefixes, method=method, climate=climate,
         temperature=np.stack(temp_p) if climate else None, rainfall=np.stack(rain_p) if climate else None,
         epochs=epochs, lr=lr, seed=seed, progress_path=progress_path,
-        max_steps=max_steps, cap_patience=cap_patience,
+        max_steps=max_steps, cap_patience=cap_patience, loss=loss,
     )
     results = []
     for pref_len, (theta, loss_hist, best_loss, info), temp, rain in zip(prefixes, fits, temp_p, rain_p):
-        mse_full, pred_full = evaluate_on_year_m3(
-            theta, norm_full, climate=climate, temperature=temp, rainfall=rain,
+        mse_full, pred_full, pred_ode = evaluate_on_year_m3(
+            theta, norm_full, climate=climate, temperature=temp, rainfall=rain, loss=loss,
         )
         results.append({
             "prefix": pref_len, "cal_mse": best_loss, "full_mse": mse_full,
             "pred": pred_full, "target": norm_full,
             "theta": theta, "loss_hist": loss_hist, "target_space": "log1p_cases", **info,
+            **({"pred_ode_output": pred_ode} if loss != DEFAULT_LOSS else {}),
             **({"temperature": temp, "rainfall": rain} if climate else {}),
         })
     return results
@@ -774,7 +820,7 @@ def plot_fits_single_year(results, data, loc_name, save_path):
 # ── Orchestration ─────────────────────────────────────────────────
 
 def run_location_single_year(iso, admin1, year, *, method, climate, scale, epochs, lr, seed, save_dir_base,
-                              full_only=False, max_steps=None, cap_patience=5):
+                              full_only=False, max_steps=None, cap_patience=5, loss=DEFAULT_LOSS):
     """Progressive-prefix sweep for one location's one representative year.
 
     save_dir includes year (not just iso/admin1) -- each
@@ -802,7 +848,7 @@ def run_location_single_year(iso, admin1, year, *, method, climate, scale, epoch
     print(f"Location: {loc_name}  window={year} to {data['window']['end']}  scale={scale}  ({tag}, {n_params} params)")
     print(f"  {len(data['norm'])} weeks, {np.nansum(data['cases']):.0f} cases, prior={data['prior']:.1f}{extra}")
     print(f"\n=== {year} — prefixes {prefixes}{' (full-window-only diagnostic run)' if full_only else ''} ===", flush=True)
-    print("  target = log1p(weekly cases); MSE in that space", flush=True)
+    print(f"  target = log1p(weekly cases); MSE in that space; loss = {loss}", flush=True)
     print(f"{'Prefix':>8s} {'Train MSE':>10s} {'Full MSE':>10s}", flush=True)
     print("-" * 30, flush=True)
 
@@ -811,17 +857,17 @@ def run_location_single_year(iso, admin1, year, *, method, climate, scale, epoch
         climate=climate, temperature=data.get("temperature"), rainfall=data.get("rainfall"),
         temperature_clim=data.get("temperature_clim"), rainfall_clim=data.get("rainfall_clim"),
         progress_path=f"{save_dir}/progress.txt",
-        max_steps=max_steps, cap_patience=cap_patience,
+        max_steps=max_steps, cap_patience=cap_patience, loss=loss,
     )
     for r in results:
         print(f"{r['prefix']:>8d} {r['cal_mse']:>10.4f} {r['full_mse']:>10.4f}", flush=True)
 
     try:
         set_tracking_uri(MLFLOW_TRACKING_URI)
-        set_experiment(_experiment_name(save_dir_base, method, climate))
+        set_experiment(_experiment_name(save_dir_base, method, climate, loss))
         with start_run(run_name=f"{iso}_{admin1.replace(' ', '_')}_{year}"):
             log_params({"iso": iso, "admin1": admin1, "window": year, "scale": scale, "method": method,
-                        "epochs": epochs, "lr": lr, "seed": seed, "n_params": n_params})
+                        "epochs": epochs, "lr": lr, "seed": seed, "n_params": n_params, "loss": loss})
             for k, r in enumerate(results):  # keyed by prefix rank (frac1..frac4), lengths differ between windows
                 log_metrics({f"frac{k + 1}_train_mse": r["cal_mse"]})
                 log_metrics({f"frac{k + 1}_full_mse": r["full_mse"]})
@@ -836,10 +882,10 @@ def run_location_single_year(iso, admin1, year, *, method, climate, scale, epoch
     ax.set_title(f"{loc_name} {year}: how much of the epidemic is needed for a good whole-window fit? ({tag})")
     ax.legend(); ax.grid(True, alpha=0.3)
     fig.tight_layout()
-    fig.savefig(_figure_path(save_dir, "calibration_curve"), dpi=600, bbox_inches="tight")
+    fig.savefig(_figure_path(save_dir, "calibration_curve", loss), dpi=600, bbox_inches="tight")
     plt.close(fig)
 
-    plot_fits_single_year(results, data, loc_name, _figure_path(save_dir, "fit_overlay"))
+    plot_fits_single_year(results, data, loc_name, _figure_path(save_dir, "fit_overlay", loss))
 
     record = {
         "schema_version": RESULTS_JSON_SCHEMA_VERSION,
@@ -850,7 +896,7 @@ def run_location_single_year(iso, admin1, year, *, method, climate, scale, epoch
         "theta_names": list(M3_CLIMATE_LEARNABLE_PARAMS if climate else M3_LEARNABLE_PARAMS),
         "epochs": epochs, "lr": lr, "seed": seed,
         "max_solver_steps": max_steps, "cap_patience": cap_patience if max_steps else None,
-        "full_only": full_only, "target_space": "log1p_cases",
+        "full_only": full_only, "target_space": "log1p_cases", "loss": loss,
         "solver": ODE_SOLVER, "c_h0": C_H0, "time_axis": "week0", "checkpoint": "before_step",
         "network_output_init": ("literature_start" if method in _FORECASTER_CLASSES else None),
         "output_activation": ("exp" if method in _FORECASTER_CLASSES else None),
@@ -894,7 +940,7 @@ class _Tee:
 
 
 def _run_location_worker(iso, admin1, year, scale, method, climate, epochs, lr, seed, save_dir_base,
-                          full_only=False, max_steps=None, cap_patience=5):
+                          full_only=False, max_steps=None, cap_patience=5, loss=DEFAULT_LOSS):
     """Multiprocessing worker: run one location-year's calibration,
     redirecting stdout/stderr to its own log file so parallel workers
     don't interleave output on the terminal. Returns
@@ -926,7 +972,7 @@ def _run_location_worker(iso, admin1, year, scale, method, climate, epochs, lr, 
             run_location_single_year(iso, admin1, year, method=method, climate=climate, scale=scale,
                                       epochs=epochs, lr=lr, seed=seed, save_dir_base=save_dir_base,
                                       full_only=full_only,
-                                      max_steps=max_steps, cap_patience=cap_patience)
+                                      max_steps=max_steps, cap_patience=cap_patience, loss=loss)
             result = (iso, admin1, year, True, None)
         except Exception as e:
             result = (iso, admin1, year, False, str(e))
@@ -988,6 +1034,10 @@ if __name__ == "__main__":
     ap.add_argument("--epochs", type=int, default=1000)
     ap.add_argument("--lr", type=float, default=0.01)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--loss", choices=LOSSES, default=DEFAULT_LOSS,
+                     help="transform-the-response (default, the paper's fit): MSE(ODE output, log1p(cases)); "
+                          "transform-both-sides: MSE(log1p(ODE output), log1p(cases)). Default save dir "
+                          "results/fits/{loss}/.")
     ap.add_argument("--save-dir", type=str, default=None)
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args()
@@ -1015,7 +1065,7 @@ if __name__ == "__main__":
         os.makedirs("results/logs", exist_ok=True)
         ctx = multiprocessing.get_context("spawn")
         for method in args.method:
-            save_dir_base = args.save_dir or _default_save_dir(method, args.climate)
+            save_dir_base = args.save_dir or _default_save_dir(method, args.climate, args.loss)
             todo = locations
             if args.skip_existing:
                 todo = [loc for loc in locations if not os.path.exists(
@@ -1023,14 +1073,14 @@ if __name__ == "__main__":
                 print(f"=== {method}: --skip-existing: {len(locations) - len(todo)} of {len(locations)} "
                       f"windows already have results.json, running {len(todo)} ===", flush=True)
             print(f"=== {method}: launching {len(todo)} windows, "
-                  f"climate={args.climate}, {args.epochs} epochs, "
+                  f"climate={args.climate}, loss={args.loss}, {args.epochs} epochs, "
                   f"{n_prefixes} prefixes each{' (full-window-only diagnostic run)' if args.full_only else ''} ===",
                   flush=True)
             with ProcessPoolExecutor(max_workers=args.workers, mp_context=ctx) as executor:
                 futures = {
                     executor.submit(_run_location_worker, iso, admin1, year, scale, method, args.climate,
                                      args.epochs, args.lr, args.seed, save_dir_base, args.full_only,
-                                     max_steps, args.cap_patience): (iso, admin1, year)
+                                     max_steps, args.cap_patience, args.loss): (iso, admin1, year)
                     for iso, admin1, year, scale in todo
                 }
                 for future in as_completed(futures):
@@ -1050,7 +1100,7 @@ if __name__ == "__main__":
         if len(args.method) > 1:
             raise SystemExit("Multiple --method values are only supported with --all.")
         method = args.method[0]
-        save_dir_base = args.save_dir or _default_save_dir(method, args.climate)
+        save_dir_base = args.save_dir or _default_save_dir(method, args.climate, args.loss)
         if not (args.iso and args.year):
             raise SystemExit(f"Provide --iso/--window (+ --admin1 for a regional location), or use --all/--list. "
                               f"Fixed set: {LOCATIONS_EPIDEMIC_WINDOWS}")
@@ -1066,6 +1116,6 @@ if __name__ == "__main__":
                                          scale=scale, epochs=args.epochs, lr=args.lr, seed=args.seed,
                                          save_dir_base=save_dir_base, full_only=args.full_only,
                                          max_steps=max_steps,
-                                         cap_patience=args.cap_patience)
+                                         cap_patience=args.cap_patience, loss=args.loss)
             finally:
                 sys.stdout = orig_stdout

@@ -13,7 +13,7 @@ Two stages, each per model (plain / climate), reading the files the MATLAB side 
               theta re-evaluated in torchdiffeq float32 and float64, so a best-MSE gap can
               be split into solver/precision and optimizer.
 
-Writes results/analysis/python_vs_matlab/{solver,multistart}_{model}.csv and
+Writes results/analysis/python_vs_matlab/transform-the-response/{solver,multistart}_{model}.csv and
 summary_{solver,multistart}.csv (one row per model, rewritten for the models present).
 
     python -m scripts.compare_python_matlab --stage solver --model plain climate
@@ -32,7 +32,7 @@ from scipy.io import loadmat
 from src.odecore.functions_m3 import integrate_m3_batched
 from src.odecore.functions_m3_climate import integrate_m3_climate_batched
 
-DIR = "results/analysis/python_vs_matlab"
+DIR = "results/analysis/python_vs_matlab/transform-the-response"
 
 
 def _cpu_model():

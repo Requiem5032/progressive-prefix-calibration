@@ -33,12 +33,12 @@ import time
 FIGURES = {
     "epiwindow": (
         ["scripts.epiwindow_results", "--figures"],
-        "results/fits/multistart/plain/*/results.json",
+        "results/fits/transform-the-response/multistart/plain/*/results.json",
         "window fits, error distribution, climate vs plain, error vs cost, "
         "motivating example -- the multistart baseline and the four networks"),
     "multistart": (
         ["scripts.plot_multistart"],
-        "results/analysis/multistart/pubrates_allwindows/*.json",
+        "results/analysis/multistart/transform-the-response/pubrates_allwindows/*.json",
         "the two multistart diagnostics with no analogue elsewhere: parameter spread in the "
         "retained set, and fitted rates against the published intervals"),
     "endemic_channel": (
@@ -47,7 +47,7 @@ FIGURES = {
         "endemic channel and epidemic windows"),
     "loss_history": (
         ["scripts.plot_loss_history"],
-        "results/fits",
+        "results/fits/transform-the-response",
         "per-run training loss curves"),
 }
 

@@ -4,9 +4,9 @@ function run_allwindows(dirname, nworkers, outdir, fdstep, odertol, fdtype)
 % (default: dirname). Skips tags whose output already exists, so an interrupted run can be
 % restarted. One parallel pool is reused across all files. Files run in name order, so
 % every climate file runs before every plain one.
-%   run_allwindows('../results/analysis/python_vs_matlab/allwindows')      % step 1e-4, forward, RelTol 1e-5
-%   run_allwindows('../results/analysis/python_vs_matlab/allwindows', 4, ...
-%                  '../results/analysis/python_vs_matlab/allwindows_rtol1e-8_central', 1e-4, 1e-8, 'central')
+%   run_allwindows('../results/analysis/python_vs_matlab/transform-the-response/allwindows')      % step 1e-4, forward, RelTol 1e-5
+%   run_allwindows('../results/analysis/python_vs_matlab/transform-the-response/allwindows', 4, ...
+%                  '../results/analysis/python_vs_matlab/transform-the-response/allwindows_rtol1e-8_central', 1e-4, 1e-8, 'central')
 if nargin < 2 || isempty(nworkers), nworkers = 4;        end
 if nargin < 3 || isempty(outdir),   outdir   = dirname;  end
 if nargin < 4, fdstep  = 1e-4;      end

@@ -1,4 +1,4 @@
-"""Figures for the multistart sweeps, from results/fits/multistart/{plain,climate}/*/results.json.
+"""Figures for the multistart sweeps, from results/fits/transform-the-response/multistart/{plain,climate}/*/results.json.
 
 Reads only the converted results.json files (scripts/multistart_to_results.py) and the raw
 sweep files -- no fit is rerun. Style, palette and output paths come from scripts.figstyle;
@@ -34,12 +34,12 @@ FRAC_TITLES = ["50 %", "67 %", "83 %", "100 %"]
 PREFIX_COLORS = ["#c6dbef", "#6baed6", "#2a78d6", "#08306b"]
 FREE_COLOR = "#2a78d6"   # ICs and scale parameters: no published interval, no band
 MODELS = ["plain", "climate"]
-SRC = "results/analysis/multistart/pubrates_allwindows{}"
+SRC = "results/analysis/multistart/transform-the-response/pubrates_allwindows{}"
 
 
 def load(model):
     out = {}
-    for f in sorted(glob.glob(f"results/fits/multistart/{model}/*/results.json")):
+    for f in sorted(glob.glob(f"results/fits/transform-the-response/multistart/{model}/*/results.json")):
         j = json.load(open(f))
         out[(j["iso"], j["admin1"], j["year"])] = j
     return out

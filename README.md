@@ -18,8 +18,14 @@ src/mlcore/             the four neural calibrators
 src/utils/, src/config/ shared helpers and constants
 scripts/                data pipeline, window selection, MATLAB bridge, analysis, figures
 matlab/                 the multistart least-squares baseline (lsqcurvefit + ode45)
-results/fits/           200 results.json: the fits the paper reports
-results/analysis/       the generated report and CSV tables
+results/fits/transform-the-response/
+                        200 results.json: the fits the paper reports (loss MSE(ODE output, log1p(cases)))
+results/fits/transform-both-sides/
+                        fits with loss MSE(log1p(ODE output), log1p(cases)), written by
+                        `python main.py --loss transform-both-sides ...`; empty so far
+results/analysis/       the generated report and CSV tables; analyses that depend on the loss
+                        (epiwindow/, multistart/, python_vs_matlab/, network_rerun_2026-11-05/)
+                        each have a transform-the-response/ and an empty transform-both-sides/ subfolder
 environment.yaml        conda environment
 ```
 
@@ -51,7 +57,7 @@ python -m scripts.epiwindow_results   # report.md, window_errors.csv, summary.cs
 python -m scripts.make_figures               # every figure, into results/figures/
 ```
 
-Run against the included `results/fits/`, these reproduce the numbers the paper reports.
+Run against the included `results/fits/transform-the-response/`, these reproduce the numbers the paper reports.
 
 To refit instead (about 10 h for the networks on four cores, about 36 h for the MATLAB
 multistart):
@@ -60,9 +66,9 @@ multistart):
 python main.py --method cnn --all --workers 4            # and gru, transformer, fnn
 python main.py --method cnn --climate --all --workers 4
 python -m scripts.export_matlab_allwindows               # writes the MATLAB inputs
-(cd matlab && matlab -batch "run_allwindows('../results/analysis/python_vs_matlab/allwindows', 4, '../results/analysis/python_vs_matlab/allwindows_rtol1e-8_central', 1e-4, 1e-8, 'central')")
-python -m scripts.summarize_matlab_allwindows --ms-dir results/analysis/python_vs_matlab/allwindows_rtol1e-8_central
-python -m scripts.multistart_to_results --source matlab  # -> results/fits/multistart/
+(cd matlab && matlab -batch "run_allwindows('../results/analysis/python_vs_matlab/transform-the-response/allwindows', 4, '../results/analysis/python_vs_matlab/transform-the-response/allwindows_rtol1e-8_central', 1e-4, 1e-8, 'central')")
+python -m scripts.summarize_matlab_allwindows --ms-dir results/analysis/python_vs_matlab/transform-the-response/allwindows_rtol1e-8_central
+python -m scripts.multistart_to_results --source matlab  # -> results/fits/transform-the-response/multistart/
 ```
 
 ## Data

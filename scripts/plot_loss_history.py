@@ -1,7 +1,7 @@
 """Training-loss histories of the epidemic-window fits (hand-set windows, log1p target).
 
 For each network (CNN, GRU, Transformer, FNN) and model (plain, climate-forced), reads
-every results/fits/{method}/{plain|climate}/*/results.json and plots the per-epoch training loss
+every results/fits/transform-the-response/{method}/{plain|climate}/*/results.json and plots the per-epoch training loss
 (loss_hist) of the four prefixes, with a dot at the kept epoch (best_epoch). Skipped epochs (None)
 are left as gaps. No figure titles; grid panels are
 labelled with the location's full name and the window's years. Writes, under
@@ -25,7 +25,7 @@ import numpy as np
 from scripts.figure_io import DPI
 from scripts.epiwindow_results import label
 
-FITS = os.path.join("results", "fits")
+FITS = os.path.join("results", "fits", "transform-the-response")
 OUT = os.path.join("results", "figures", "loss_history")
 # The four networks only: the multistart baseline has no epoch loop (its fits are MATLAB
 # trust-region runs, so results.json carries no loss_hist).

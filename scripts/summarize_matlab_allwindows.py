@@ -1,6 +1,6 @@
 """Summarize the MATLAB multistart over every window x prefix x model.
 
-Reads results/analysis/python_vs_matlab/allwindows/ms_<tag>.mat (matlab/run_allwindows.m,
+Reads results/analysis/python_vs_matlab/transform-the-response/allwindows/ms_<tag>.mat (matlab/run_allwindows.m,
 finite-difference step 1e-4) and, for reference, the Python sweep's JSON for the same
 window/prefix (scripts/export_matlab_allwindows.ref_json). A multistart is judged by its
 best start, so per run: best whole-window MSE, best prefix MSE, the start that gave it,
@@ -11,7 +11,7 @@ Writes <ms-dir>/summary_allwindows.csv (one row per model/window/prefix).
 
     python -m scripts.summarize_matlab_allwindows
     python -m scripts.summarize_matlab_allwindows \
-        --ms-dir results/analysis/python_vs_matlab/allwindows_rtol1e-8_central
+        --ms-dir results/analysis/python_vs_matlab/transform-the-response/allwindows_rtol1e-8_central
 """
 import argparse
 import csv
