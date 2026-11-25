@@ -39,7 +39,7 @@ INK, MUTED = "#1f1f1f", "#6b6b6b"
 # (scripts/multistart_lhs.py), written into the same results.json shape by
 # scripts/multistart_to_results.py. It is drawn only where it is asked for.
 LABELS = {"cnn": "CNN", "gru": "GRU", "transformer": "Transformer", "fnn": "FNN",
-          "multistart": "Multistart"}
+          "multistart": "Baseline"}
 SHORT = {"cnn": "CNN", "gru": "GRU", "transformer": "Transformer", "fnn": "FNN", "multistart": "MS"}
 METHOD_STYLE = {"cnn": dict(color="#c0504d", lw=0.8),
                 "gru": dict(color=INK, lw=0.8, ls=(0, (3, 1.2))),
